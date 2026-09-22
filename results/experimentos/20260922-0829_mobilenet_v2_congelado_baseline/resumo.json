@@ -1,0 +1,21 @@
+{
+  "id": "20260922-0829_mobilenet_v2_congelado_baseline",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "minutos": 46.3,
+  "acuracia_media": 0.8204,
+  "acuracia_dp": 0.0161,
+  "acuracia_balanceada_media": 0.7529,
+  "acuracia_balanceada_dp": 0.0275,
+  "precisao_macro_media": 0.7882,
+  "precisao_macro_dp": 0.0282,
+  "recall_macro_media": 0.7529,
+  "recall_macro_dp": 0.0275,
+  "f1_macro_media": 0.7565,
+  "f1_macro_dp": 0.0263
+}

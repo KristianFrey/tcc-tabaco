@@ -1,0 +1,2 @@
+id,data,arquitetura,modo,epocas_cong,epocas_ft,lr_cong,lr_ft,lote,pesos_classe,seed,n_folds,acuracia_media,acuracia_dp,acuracia_balanceada_media,acuracia_balanceada_dp,precisao_macro_media,precisao_macro_dp,recall_macro_media,recall_macro_dp,f1_macro_media,f1_macro_dp,minutos,tag
+20260922-0829_mobilenet_v2_congelado_baseline,2026-09-22 09:16,mobilenet_v2,congelado,30,0,0.001,0.0001,16,True,42,5,0.8204,0.0161,0.7529,0.0275,0.7882,0.0282,0.7529,0.0275,0.7565,0.0263,46.3,baseline
