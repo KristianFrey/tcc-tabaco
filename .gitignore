@@ -1,0 +1,13 @@
+# Dados e artefatos pesados (não versionar)
+data/*
+!data/.gitkeep
+results/**/*.pt
+results/**/*.h5
+results/**/*.keras
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/

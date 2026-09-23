@@ -1,0 +1,17 @@
+,Fogo-selvagem,Mancha-parda,Olho-de-rã,Antracnose,Mancha-alvo,Canela-preta,Mosaico (TMV),Mosaico (CMV),PVY,TSWV,Manchas de poluição,Escaldadura,Anomalia genética,Traça,Nematoides,Saudável
+Fogo-selvagem,78,1,1,0,2,0,0,1,1,1,0,3,0,1,0,0
+Mancha-parda,1,39,0,0,10,0,0,0,0,0,0,0,0,0,0,0
+Olho-de-rã,0,0,47,0,1,0,0,0,0,0,2,0,0,0,0,0
+Antracnose,0,0,1,5,1,0,0,0,0,0,1,0,0,0,0,0
+Mancha-alvo,1,8,1,0,38,0,0,0,0,0,0,1,0,0,1,0
+Canela-preta,0,0,0,0,0,10,0,0,0,0,0,1,0,0,0,0
+Mosaico (TMV),0,0,0,0,0,0,62,0,1,0,0,0,0,0,0,3
+Mosaico (CMV),1,0,0,0,0,0,0,43,7,0,0,0,0,0,0,0
+PVY,0,0,0,0,0,0,2,6,25,0,0,0,0,0,1,1
+TSWV,1,0,0,0,0,0,1,1,2,4,0,0,0,0,0,0
+Manchas de poluição,0,0,3,1,0,0,0,0,0,0,55,0,0,0,0,0
+Escaldadura,0,0,0,0,0,0,0,1,1,0,0,66,0,0,0,0
+Anomalia genética,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0
+Traça,0,0,0,0,0,0,0,0,0,0,0,0,0,50,0,0
+Nematoides,0,0,0,0,1,0,1,0,0,0,0,2,0,3,34,0
+Saudável,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50

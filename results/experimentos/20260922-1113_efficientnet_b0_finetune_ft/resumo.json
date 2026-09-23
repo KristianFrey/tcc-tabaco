@@ -1,0 +1,21 @@
+{
+  "id": "20260922-1113_efficientnet_b0_finetune_ft",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "minutos": 166.8,
+  "acuracia_media": 0.8794,
+  "acuracia_dp": 0.0276,
+  "acuracia_balanceada_media": 0.8316,
+  "acuracia_balanceada_dp": 0.0575,
+  "precisao_macro_media": 0.8457,
+  "precisao_macro_dp": 0.0669,
+  "recall_macro_media": 0.8316,
+  "recall_macro_dp": 0.0575,
+  "f1_macro_media": 0.8276,
+  "f1_macro_dp": 0.0616
+}

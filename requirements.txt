@@ -1,0 +1,11 @@
+# Trilha C (inventário e análise exploratória) — framework de deep learning entra depois
+pandas>=2.0
+matplotlib>=3.7
+Pillow>=10.0
+tqdm>=4.66
+scikit-learn>=1.3
+# PyTorch (versão só CPU) — instalar com:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
+ 

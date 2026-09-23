@@ -1,0 +1,17 @@
+{
+  "arquitetura": "mobilenet_v2",
+  "modo_split": "kfold",
+  "folds": null,
+  "epocas_cong": 30,
+  "epocas_ft": 20,
+  "lr_cong": 0.001,
+  "lr_ft": 0.0001,
+  "lote": 16,
+  "paciencia": 5,
+  "sem_pesos": false,
+  "salvar_modelo": false,
+  "tag": "ft",
+  "seed": 42,
+  "id": "20260922-0921_mobilenet_v2_finetune_ft",
+  "torch": "2.14.0+cpu"
+}

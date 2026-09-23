@@ -1,0 +1,21 @@
+{
+  "id": "20260922-1404_resnet50_finetune_ft",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "minutos": 375.6,
+  "acuracia_media": 0.8836,
+  "acuracia_dp": 0.0237,
+  "acuracia_balanceada_media": 0.849,
+  "acuracia_balanceada_dp": 0.0476,
+  "precisao_macro_media": 0.8877,
+  "precisao_macro_dp": 0.0423,
+  "recall_macro_media": 0.849,
+  "recall_macro_dp": 0.0476,
+  "f1_macro_media": 0.853,
+  "f1_macro_dp": 0.0469
+}

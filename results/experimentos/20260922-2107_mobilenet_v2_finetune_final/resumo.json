@@ -1,0 +1,21 @@
+{
+  "id": "20260922-2107_mobilenet_v2_finetune_final",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "minutos": 121.1,
+  "acuracia_media": 0.8693,
+  "acuracia_dp": 0.0199,
+  "acuracia_balanceada_media": 0.825,
+  "acuracia_balanceada_dp": 0.0555,
+  "precisao_macro_media": 0.8507,
+  "precisao_macro_dp": 0.0244,
+  "recall_macro_media": 0.825,
+  "recall_macro_dp": 0.0555,
+  "f1_macro_media": 0.823,
+  "f1_macro_dp": 0.039
+}
