@@ -45,7 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.classe import CLASSES_CURTO  # noqa: E402
 from src.config import RESULTS_DIR, SEED  # noqa: E402
 from src.dataset import TLADataset  # noqa: E402
-from src.externo import ExternoDataset, FonteUnificadaDataset  # noqa: E402
+from src.externo import FonteUnificadaDataset  # noqa: E402
 from src.metricas import N_CLASSES, calcular, matriz, por_classe  # noqa: E402
 from src.modelos import (ARQUITETURAS, congelar_backbone, criar_modelo,  # noqa: E402
                          descongelar_tudo, modo_treino, n_parametros)
@@ -115,10 +115,6 @@ def main() -> None:
     ap.add_argument("--sem-pesos", action="store_true", help="desliga os pesos por classe (C8)")
     ap.add_argument("--salvar-modelo", action="store_true", help="salva os pesos de cada fold")
     ap.add_argument("--tag", default="", help="rótulo livre para identificar o experimento")
-    ap.add_argument("--extra", type=Path,
-                     help="D9: pasta de um dataset externo (ex. data/externo/v4hx9). Suas imagens "
-                          "'conhecida'+incluídas (results/nivel2/<nome>/manifesto.csv) entram no "
-                          "treino de todos os folds; validação e teste continuam só com o TLA.")
     ap.add_argument("--extra-unificado", action="store_true",
                      help="D9c: usa só o conjunto 'treino' de results/splits/externo_unificado.csv "
                           "(v4hx9+h7z8y deduplicados por chave) em vez de --extra.")
@@ -130,8 +126,6 @@ def main() -> None:
                      help="retoma um experimento interrompido: reaproveita os folds já salvos em "
                           "results/experimentos/<ID> e roda só os que faltam (use os mesmos argumentos)")
     args = ap.parse_args()
-    if args.extra and args.extra_unificado:
-        sys.exit("Use --extra ou --extra-unificado, não os dois.")
 
     pasta_splits = RESULTS_DIR / "splits" / args.modo_split
     arquivos = sorted(pasta_splits.glob("fold_*.csv"), key=lambda p: int(p.stem.split("_")[1]))
@@ -148,20 +142,14 @@ def main() -> None:
     saida.mkdir(parents=True, exist_ok=True)
 
     tf_treino = transformacoes(treino=True, campo=args.aug_campo)
-    extra_nome = args.extra.name if args.extra else None
-    ds_extra = None
-    if args.extra:
-        manifesto_extra = RESULTS_DIR / "nivel2" / extra_nome / "manifesto.csv"
-        ds_extra = ExternoDataset(args.extra, manifesto_extra, tf_treino)
-        print(f"D9: +{len(ds_extra)} imagens de '{extra_nome}' em todos os folds de treino")
-    elif args.extra_unificado:
+    extra_nome, ds_extra = None, None
+    if args.extra_unificado:
         extra_nome = "externo_unificado"
         csv_unificado = RESULTS_DIR / "splits" / "externo_unificado.csv"
         ds_extra = FonteUnificadaDataset(csv_unificado, "treino", tf_treino)
         print(f"D9c: +{len(ds_extra)} imagens de '{extra_nome}' (treino) em todos os folds")
 
     cfg = {**vars(args), "seed": SEED, "id": exp_id, "torch": torch.__version__}
-    cfg["extra"] = str(args.extra) if args.extra else None  # Path não é serializável em JSON
     cfg["extra_treino"] = extra_nome  # nome da fonte extra (usado pelo D6 para detectar contaminação)
     log, metricas_folds, previsoes = [], [], []
     segundos_anteriores = 0.0

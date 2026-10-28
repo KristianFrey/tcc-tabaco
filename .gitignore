@@ -44,6 +44,9 @@ desktop.ini
 # Anotações de trabalho e artigos de referência (ficam só no computador)
 docs/
 
+# Scripts e resultados que não entraram no texto (ficam só no computador)
+arquivo/
+
 # Resultados que ficam fora do repositório
 results/gradcam/*.png
 results/gradcam_campo/

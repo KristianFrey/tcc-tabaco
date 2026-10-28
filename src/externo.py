@@ -29,18 +29,6 @@ MAPEAMENTO = {
     },
 }
 
-# Classes sem correspondência no TLA: não entram nas métricas, só na análise D10
-DESCONHECIDAS = {
-    "v4hx9": {
-        "qingkubing": "Murcha bacteriana",     # 青枯病
-        "jiaobanbing": "Mancha angular",       # 角斑病
-        "wulishanghai": "Dano físico",         # 物理伤害
-        "yanqingchong": "Lagarta-do-tabaco",   # 烟青虫
-        "baixingbing": "Baixingbing (白星病)",  # a verificar
-    },
-    "h7z8y": {"bacterialwilt": "Murcha bacteriana"},
-}
-
 # Fotos confirmadas visualmente (D9) como a mesma foto de outro dataset externo, exportada
 # por outro projeto Roboflow com recorte diferente — o hash perceptual do C10 não pega isso
 # porque o recorte muda demais o dHash. Excluídas para o outro dataset continuar sendo um
@@ -84,15 +72,12 @@ def montar_manifesto(raiz: Path, nome: str, csv_duplicatas: Path) -> pd.DataFram
         raise FileNotFoundError(f"{csv_duplicatas} não existe. Rode antes o c10_verificar_externo.py.")
 
     df = listar(raiz)
-    mapa, desc = MAPEAMENTO[nome], DESCONHECIDAS.get(nome, {})
-    df["classe_tla"] = df["classe_original"].map(mapa).astype("Int64")
+    df["classe_tla"] = df["classe_original"].map(MAPEAMENTO[nome]).astype("Int64")
     df["tipo"] = "sem_uso"
-    df.loc[df["classe_original"].isin(desc), "tipo"] = "desconhecida"
     df.loc[df["classe_tla"].notna(), "tipo"] = "conhecida"
     df["incluir"] = df["tipo"] != "sem_uso"
     df["motivo"] = ""
-    df.loc[df["tipo"] == "sem_uso", "motivo"] = "classe sem uso (sem rótulo ou fora do escopo)"
-    df.loc[df["tipo"] == "desconhecida", "motivo"] = "classe sem correspondência no TLA (só análise D10)"
+    df.loc[df["tipo"] == "sem_uso", "motivo"] = "classe sem correspondência no TLA"
 
     # Cópias: mantém a primeira de cada grupo; grupos com rótulos diferentes saem inteiros
     dup = pd.read_csv(csv_duplicatas)
@@ -156,37 +141,6 @@ def gerar_blocos(img: Image.Image, grade: int = 2, sobreposicao: float = 0.3) ->
             x1 = min(x0 + cel_w, w)
             blocos.append(recortar_3x2(img.crop((int(x0), int(y0), int(x1), int(y1)))))
     return blocos
-
-
-class ExternoDataset(Dataset):
-    """D9 — lê o manifesto de um dataset externo (results/nivel2/<nome>/manifesto.csv) e
-    entrega as imagens "conhecida" e incluídas, para usar como dado extra de treino.
-
-    O rótulo é classe_tla - 1, na mesma convenção do TLADataset (classes 0 a 15).
-    """
-
-    def __init__(self, raiz: Path, manifesto_csv: Path, transform):
-        if not manifesto_csv.exists():
-            raise FileNotFoundError(
-                f"{manifesto_csv} não existe. Rode antes o scripts/d6_nivel2.py para gerar o manifesto.")
-        df = pd.read_csv(manifesto_csv)
-        self.df = df[(df["tipo"] == "conhecida") & df["incluir"]].reset_index(drop=True)
-        if self.df.empty:
-            raise ValueError(f"Nenhuma imagem 'conhecida' e incluída em {manifesto_csv}")
-        self.raiz = Path(raiz)
-        self.transform = transform
-
-    def __len__(self) -> int:
-        return len(self.df)
-
-    def __getitem__(self, i: int):
-        linha = self.df.iloc[i]
-        with Image.open(self.raiz / linha["arquivo"]) as im:
-            img = recortar_3x2(im.convert("RGB"))
-        return self.transform(img), int(linha["classe_tla"]) - 1
-
-    def rotulos(self) -> list[int]:
-        return (self.df["classe_tla"].astype(int) - 1).tolist()
 
 
 class FonteUnificadaDataset(Dataset):
