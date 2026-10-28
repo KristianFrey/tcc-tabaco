@@ -4,10 +4,13 @@ import pandas as pd
 from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_matrix,
                              precision_recall_fscore_support)
 
+from src.classe import CLASSES_CURTO
+
 N_CLASSES = 16
 
 
 def calcular(y_true, y_pred, n_classes: int = N_CLASSES) -> dict:
+    """Acurácia, acurácia balanceada e precisão, recall e F1 em média macro."""
     rotulos = list(range(n_classes))
     p, r, f, _ = precision_recall_fscore_support(
         y_true, y_pred, labels=rotulos, average="macro", zero_division=0)
@@ -21,6 +24,7 @@ def calcular(y_true, y_pred, n_classes: int = N_CLASSES) -> dict:
 
 
 def por_classe(y_true, y_pred, nomes: dict, n_classes: int = N_CLASSES) -> pd.DataFrame:
+    """Precisão, recall, F1 e suporte de cada classe, com o nome tirado de `nomes`."""
     rotulos = list(range(n_classes))
     p, r, f, s = precision_recall_fscore_support(
         y_true, y_pred, labels=rotulos, average=None, zero_division=0)
@@ -32,4 +36,18 @@ def por_classe(y_true, y_pred, nomes: dict, n_classes: int = N_CLASSES) -> pd.Da
 
 
 def matriz(y_true, y_pred, n_classes: int = N_CLASSES) -> np.ndarray:
+    """Matriz de confusão (linhas = classe real, colunas = classe prevista)."""
     return confusion_matrix(y_true, y_pred, labels=list(range(n_classes)))
+
+
+def metricas_por_classe(df: pd.DataFrame, col_prevista: str) -> pd.DataFrame:
+    """Recall e precisão das classes presentes em df["classe"], comparando com df[col_prevista]."""
+    linhas = []
+    for c in sorted(df["classe"].unique()):
+        reais = df[df["classe"] == c]
+        previstas = df[df[col_prevista] == c]
+        tp = int((reais["classe"] == reais[col_prevista]).sum())
+        linhas.append({"classe": c, "nome": CLASSES_CURTO[str(c)], "n_imagens": len(reais),
+                       "recall": tp / len(reais),
+                       "precisao": tp / len(previstas) if len(previstas) else float("nan")})
+    return pd.DataFrame(linhas)

@@ -47,8 +47,8 @@ from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget  # noqa:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.classe import CLASSES_CURTO  # noqa: E402
-from src.config import DATA_DIR, FIGURES_DIR, RESULTS_DIR, SEED, TLA_RAW_DIR  # noqa: E402
-from src.externo import recortar_3x2  # noqa: E402
+from src.config import FIGURES_DIR, RESULTS_DIR, SEED, TLA_RAW_DIR  # noqa: E402
+from src.externo import RAIZES, recortar_3x2  # noqa: E402
 from src.metricas import N_CLASSES  # noqa: E402
 from src.modelos import criar_modelo  # noqa: E402
 from src.transforms import transformacoes  # noqa: E402
@@ -56,7 +56,6 @@ from src.transforms import transformacoes  # noqa: E402
 DPI = 150  # figuras com muitas linhas: DPI mais alto deixaria o arquivo gigante
 PESO_IMAGEM = 0.6  # show_cam_on_image: resultado = PESO_IMAGEM*imagem + (1-PESO_IMAGEM)*mapa (~40% de opacidade)
 COR_ACERTO, COR_ERRO = "#4C7A5A", "#C0703A"  # mesma paleta das outras figuras do projeto
-EXTERNO_RAIZES = {"v4hx9": DATA_DIR / "externo" / "v4hx9", "h7z8y": DATA_DIR / "externo" / "h7z8y"}
 PASTA_GRADCAM = RESULTS_DIR / "gradcam"
 
 
@@ -171,7 +170,7 @@ def montar_selecao(rng: np.random.Generator, exp_final: str) -> pd.DataFrame:
         return TLA_RAW_DIR / linha["arquivo"]
 
     def caminho_externo(linha):
-        return EXTERNO_RAIZES[linha["origem"]] / linha["arquivo"]
+        return RAIZES[linha["origem"]] / linha["arquivo"]
 
     selecao = []
 
@@ -270,7 +269,7 @@ def main() -> None:
             (linhas_a if row.conjunto == "A" else linhas_b).append(painel)
 
         else:  # Conjunto C
-            disp, entrada = preparar_imagem(EXTERNO_RAIZES[row.origem] / row.arquivo, recortar=True)
+            disp, entrada = preparar_imagem(RAIZES[row.origem] / row.arquivo, recortar=True)
 
             prev_p, conf_p = prever(lista_modelos_finais, entrada)
             overlay_p = sobrepor(disp, mapa_cam(lista_cams_finais, entrada, prev_p))

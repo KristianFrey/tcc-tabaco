@@ -23,7 +23,8 @@ DESVIO_IMAGENET = [0.229, 0.224, 0.225]
 
 
 def transformacoes(treino: bool, normalizar: bool = True, campo: bool = False) -> transforms.Compose:
-    etapas = [transforms.Resize(TAMANHO)]
+    """Redimensiona, aplica a augmentation se treino=True (estilo campo se campo=True) e normaliza."""
+    etapas =[transforms.Resize(TAMANHO)]
     if treino and campo:
         etapas += [
             transforms.RandomHorizontalFlip(),

@@ -26,6 +26,7 @@ def criar_modelo(nome: str, n_classes: int = 16):
 
 
 def congelar_backbone(modelo: nn.Module, cabeca: nn.Module) -> None:
+    """Congela a rede inteira, menos a cabeça classificadora (fase 1 do treino)."""
     for p in modelo.parameters():
         p.requires_grad = False
     for p in cabeca.parameters():
@@ -33,6 +34,7 @@ def congelar_backbone(modelo: nn.Module, cabeca: nn.Module) -> None:
 
 
 def descongelar_tudo(modelo: nn.Module) -> None:
+    """Libera todos os parâmetros para o ajuste fino (fase 2 do treino)."""
     for p in modelo.parameters():
         p.requires_grad = True
 
@@ -48,6 +50,7 @@ def modo_treino(modelo: nn.Module) -> None:
 
 
 def n_parametros(modelo: nn.Module) -> tuple[int, int]:
-    total = sum(p.numel() for p in modelo.parameters())
+    """Total de parâmetros do modelo e quantos deles são treináveis."""
+    total =sum(p.numel() for p in modelo.parameters())
     treinaveis = sum(p.numel() for p in modelo.parameters() if p.requires_grad)
     return total, treinaveis

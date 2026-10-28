@@ -7,8 +7,8 @@ Gera em figures/:
                            da classe real (linha), número = quantidade de imagens
 
 Uso:
-    python scripts/figuras_resultados.py --experimento 20260922-0921_mobilenet_v2_finetune_ft
-    python scripts/figuras_resultados.py --experimento <id> --prefixo mobilenet_final
+    python scripts/gerar_figura.py --experimento 20260922-0921_mobilenet_v2_finetune_ft
+    python scripts/gerar_figura.py --experimento <id> --prefixo mobilenet_final
 """
 import argparse
 import sys

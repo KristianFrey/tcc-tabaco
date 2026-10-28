@@ -33,14 +33,11 @@ from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.classe import CLASSES_CURTO  # noqa: E402
-from src.config import DATA_DIR, RESULTS_DIR  # noqa: E402
-from src.externo import gerar_blocos  # noqa: E402
-from src.metricas import N_CLASSES  # noqa: E402
+from src.config import RESULTS_DIR  # noqa: E402
+from src.externo import RAIZES, gerar_blocos  # noqa: E402
+from src.metricas import N_CLASSES, metricas_por_classe  # noqa: E402
 from src.modelos import criar_modelo  # noqa: E402
 from src.transforms import transformacoes  # noqa: E402
-
-RAIZES = {"v4hx9": DATA_DIR / "externo" / "v4hx9", "h7z8y": DATA_DIR / "externo" / "h7z8y"}
 
 
 class ListaBlocosUnificada(Dataset):
@@ -76,18 +73,6 @@ def carregar_modelos(pasta_exp: Path) -> list:
         modelos.append(m)
     print(f"Arquitetura: {cfg['arquitetura']} | modelos carregados: {len(modelos)}")
     return modelos
-
-
-def metricas_por_classe(df: pd.DataFrame, col_prevista: str) -> pd.DataFrame:
-    linhas = []
-    for c in sorted(df["classe"].unique()):
-        reais = df[df["classe"] == c]
-        previstas = df[df[col_prevista] == c]
-        tp = int((reais["classe"] == reais[col_prevista]).sum())
-        linhas.append({"classe": c, "nome": CLASSES_CURTO[str(c)], "n_imagens": len(reais),
-                       "recall": tp / len(reais),
-                       "precisao": tp / len(previstas) if len(previstas) else float("nan")})
-    return pd.DataFrame(linhas)
 
 
 def main() -> None:

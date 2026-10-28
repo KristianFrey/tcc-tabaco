@@ -26,11 +26,10 @@ from PIL import Image  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.classe import CLASSES_CURTO  # noqa: E402
 from src.config import DATA_DIR, FIGURES_DIR, IMG_EXTS, RESULTS_DIR, SEED, TLA_RAW_DIR  # noqa: E402
-from src.externo import recortar_3x2  # noqa: E402
+from src.externo import RAIZES, recortar_3x2  # noqa: E402
 
 CLASSES = [1, 8, 6]  # queima bacteriana, mosaico-do-pepino, canela-preta
 COLUNAS = ["Base TLA", "Conjunto externo"]
-RAIZES = {"v4hx9": DATA_DIR / "externo" / "v4hx9", "h7z8y": DATA_DIR / "externo" / "h7z8y"}
 CM = 1 / 2.54
 DPI = 300
 

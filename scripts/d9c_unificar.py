@@ -29,9 +29,8 @@ from sklearn.model_selection import train_test_split
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.config import RESULTS_DIR, SEED  # noqa: E402
-from src.externo import montar_manifesto  # noqa: E402
+from src.externo import RAIZES, montar_manifesto  # noqa: E402
 
-FONTES = {"v4hx9": Path("data/externo/v4hx9"), "h7z8y": Path("data/externo/h7z8y")}
 PADRAO_V4 = re.compile(r"^([A-Za-z]+)-(\d+)-")
 PADRAO_H7 = re.compile(r"^([A-Za-z]+) \((\d+)\)")
 PRIORIDADE = {"v4hx9": 0, "h7z8y": 1}  # em caso de mesma chave, fica a foto do v4hx9
@@ -48,7 +47,7 @@ def extrair_chave(origem: str, arquivo: str) -> str:
 
 def main() -> None:
     linhas = []
-    for origem, raiz in FONTES.items():
+    for origem, raiz in RAIZES.items():
         man = montar_manifesto(raiz, origem, RESULTS_DIR / "externo" / origem / "duplicatas_internas.csv")
         con = man[(man["tipo"] == "conhecida") & man["incluir"]]
         for _, row in con.iterrows():

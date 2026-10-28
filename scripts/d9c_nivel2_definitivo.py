@@ -28,13 +28,12 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.classe import CLASSES_CURTO  # noqa: E402
-from src.config import DATA_DIR, RESULTS_DIR  # noqa: E402
-from src.externo import recortar_3x2  # noqa: E402
+from src.config import RESULTS_DIR  # noqa: E402
+from src.externo import RAIZES, recortar_3x2  # noqa: E402
 from src.metricas import N_CLASSES  # noqa: E402
 from src.modelos import criar_modelo  # noqa: E402
 from src.transforms import transformacoes  # noqa: E402
 
-RAIZES = {"v4hx9": DATA_DIR / "externo" / "v4hx9", "h7z8y": DATA_DIR / "externo" / "h7z8y"}
 VIRUS = {7, 8, 9, 10}  # TMV, CMV, PVY, TSWV
 
 

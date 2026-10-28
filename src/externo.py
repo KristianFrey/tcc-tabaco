@@ -11,6 +11,9 @@ from torch.utils.data import Dataset
 
 from src.config import DATA_DIR, IMG_EXTS
 
+# Pasta de cada dataset externo
+RAIZES = {"v4hx9": DATA_DIR / "externo" / "v4hx9", "h7z8y": DATA_DIR / "externo" / "h7z8y"}
+
 # Classe do dataset externo → classe do TLA (número da pasta)
 MAPEAMENTO = {
     "v4hx9": {
@@ -61,6 +64,7 @@ PASTAS_SPLIT = {"train", "valid", "test", "treino", "validacao", "teste"}
 
 
 def listar(raiz: Path) -> pd.DataFrame:
+    """Lista as imagens de um dataset externo, com a classe original e o split de cada uma."""
     linhas = []
     for f in sorted(Path(raiz).rglob("*")):
         if not (f.is_file() and f.suffix.lower() in IMG_EXTS):
@@ -73,6 +77,7 @@ def listar(raiz: Path) -> pd.DataFrame:
 
 
 def montar_manifesto(raiz: Path, nome: str, csv_duplicatas: Path) -> pd.DataFrame:
+    """Diz, para cada imagem, a classe do TLA, o tipo, se ela entra na avaliação e o motivo se não entra."""
     if nome not in MAPEAMENTO:
         raise ValueError(f"Sem mapeamento para '{nome}'. Opções: {list(MAPEAMENTO)}")
     if not csv_duplicatas.exists():
@@ -192,8 +197,6 @@ class FonteUnificadaDataset(Dataset):
     de raízes diferentes dentro do mesmo dataset.
     """
 
-    RAIZES = {"v4hx9": DATA_DIR / "externo" / "v4hx9", "h7z8y": DATA_DIR / "externo" / "h7z8y"}
-
     def __init__(self, csv_split: Path, conjunto: str, transform):
         if not csv_split.exists():
             raise FileNotFoundError(f"{csv_split} não existe. Rode antes o scripts/d9c_unificar.py.")
@@ -208,7 +211,7 @@ class FonteUnificadaDataset(Dataset):
 
     def __getitem__(self, i: int):
         linha = self.df.iloc[i]
-        with Image.open(self.RAIZES[linha["origem"]] / linha["arquivo"]) as im:
+        with Image.open(RAIZES[linha["origem"]] / linha["arquivo"]) as im:
             img = recortar_3x2(im.convert("RGB"))
         return self.transform(img), int(linha["classe"]) - 1
 
