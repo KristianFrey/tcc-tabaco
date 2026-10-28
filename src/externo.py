@@ -1,7 +1,8 @@
-"""Datasets externos (Nível 2): mapeamento de classes e manifesto de imagens.
+"""Conjunto externo (Nível 2): fotos públicas do Roboflow, fora da base TLA.
 
-O manifesto registra, para cada imagem, se ela entra no teste e por quê.
-Nada é apagado: as exclusões ficam documentadas.
+Aqui ficam a correspondência entre as classes de cada conjunto e as do TLA, o manifesto
+(quais imagens entram na avaliação e por quê), o recorte 3:2 aplicado a toda foto que não
+é do TLA e os datasets usados no treino e na avaliação.
 """
 from pathlib import Path
 
@@ -11,10 +12,10 @@ from torch.utils.data import Dataset
 
 from src.config import DATA_DIR, IMG_EXTS
 
-# Pasta de cada dataset externo
+# Pasta de cada conjunto externo
 RAIZES = {"v4hx9": DATA_DIR / "externo" / "v4hx9", "h7z8y": DATA_DIR / "externo" / "h7z8y"}
 
-# Classe do dataset externo → classe do TLA (número da pasta)
+# Classe do conjunto externo → classe do TLA (número da pasta)
 MAPEAMENTO = {
     "v4hx9": {
         "yehuobing": 1,             # 野火病  fogo-selvagem
@@ -29,10 +30,9 @@ MAPEAMENTO = {
     },
 }
 
-# Fotos confirmadas visualmente (D9) como a mesma foto de outro dataset externo, exportada
-# por outro projeto Roboflow com recorte diferente — o hash perceptual do C10 não pega isso
-# porque o recorte muda demais o dHash. Excluídas para o outro dataset continuar sendo um
-# teste independente quando este entrar no treino.
+# Fotos confirmadas visualmente como a mesma foto do outro conjunto externo, exportada por
+# outro projeto do Roboflow com recorte diferente. O hash perceptual de externo_verificar.py
+# não pega essas cópias porque o recorte muda demais o hash.
 DUPLICATAS_CRUZADAS = {
     "v4hx9": {
         # yehuobing-56: 3 cópias internas no v4hx9; a "mantida" (0fd2a7c0...) também precisa
@@ -52,7 +52,7 @@ PASTAS_SPLIT = {"train", "valid", "test", "treino", "validacao", "teste"}
 
 
 def listar(raiz: Path) -> pd.DataFrame:
-    """Lista as imagens de um dataset externo, com a classe original e o split de cada uma."""
+    """Lista as imagens de um conjunto externo, com a classe original e o split de cada uma."""
     linhas = []
     for f in sorted(Path(raiz).rglob("*")):
         if not (f.is_file() and f.suffix.lower() in IMG_EXTS):
@@ -69,7 +69,7 @@ def montar_manifesto(raiz: Path, nome: str, csv_duplicatas: Path) -> pd.DataFram
     if nome not in MAPEAMENTO:
         raise ValueError(f"Sem mapeamento para '{nome}'. Opções: {list(MAPEAMENTO)}")
     if not csv_duplicatas.exists():
-        raise FileNotFoundError(f"{csv_duplicatas} não existe. Rode antes o c10_verificar_externo.py.")
+        raise FileNotFoundError(f"{csv_duplicatas} não existe. Rode antes o externo_verificar.py.")
 
     df = listar(raiz)
     df["classe_tla"] = df["classe_original"].map(MAPEAMENTO[nome]).astype("Int64")
@@ -95,7 +95,7 @@ def montar_manifesto(raiz: Path, nome: str, csv_duplicatas: Path) -> pd.DataFram
             df.loc[outras, "motivo"] = f"cópia de {mantida}"
         df = df.drop(columns="grupo")
 
-    # Duplicatas confirmadas com outro dataset externo (ver DUPLICATAS_CRUZADAS)
+    # Cópias confirmadas no outro conjunto externo (ver DUPLICATAS_CRUZADAS)
     cruzadas = DUPLICATAS_CRUZADAS.get(nome, {})
     if cruzadas:
         achou = df["arquivo"].isin(cruzadas)
@@ -124,10 +124,10 @@ def gerar_blocos(img: Image.Image, grade: int = 2, sobreposicao: float = 0.3) ->
     """Divide a imagem numa grade `grade` x `grade` de blocos sobrepostos, cada um
     recortado para a proporção 3:2 do TLA (`recortar_3x2`).
 
-    Ideia (D6b): em vez de reduzir a cena inteira (planta + fundo) para o tamanho de
-    entrada da rede, cada bloco cobre só uma fração da imagem, imitando o enquadramento
-    de "folha de perto" do TLA sem precisar saber onde a folha doente está. Com
-    grade=1 o resultado é um único bloco igual ao usado no D6 (imagem inteira).
+    Usado no teste de enquadramento: em vez de reduzir a cena inteira (planta e fundo) ao
+    tamanho de entrada da rede, cada bloco cobre só uma parte da foto, imitando a "folha de
+    perto" do TLA sem precisar saber onde está a folha doente. Com grade=1 o resultado é um
+    único bloco com a imagem inteira.
     """
     w, h = img.size
     passo_x, passo_y = w / grade, h / grade
@@ -144,16 +144,16 @@ def gerar_blocos(img: Image.Image, grade: int = 2, sobreposicao: float = 0.3) ->
 
 
 class FonteUnificadaDataset(Dataset):
-    """D9c — lê a fonte externa unificada (scripts/d9c_unificar.py, results/splits/
-    externo_unificado.csv), já deduplicada por chave entre v4hx9 e h7z8y, e entrega só o
-    conjunto pedido ("treino" ou "teste"). O rótulo é classe - 1, mesma convenção do
-    TLADataset. Cada linha traz sua própria origem (v4hx9/h7z8y), por isso as imagens vêm
-    de raízes diferentes dentro do mesmo dataset.
+    """As fotos externas reunidas e sem repetição (results/splits/externo_unificado.csv,
+    gerado por scripts/externo_unificar.py), só da metade pedida ("treino" ou "teste").
+
+    O rótulo é classe - 1, como no TLADataset. Cada linha diz de qual conjunto a foto veio
+    (v4hx9 ou h7z8y).
     """
 
     def __init__(self, csv_split: Path, conjunto: str, transform):
         if not csv_split.exists():
-            raise FileNotFoundError(f"{csv_split} não existe. Rode antes o scripts/d9c_unificar.py.")
+            raise FileNotFoundError(f"{csv_split} não existe. Rode antes o scripts/externo_unificar.py.")
         df = pd.read_csv(csv_split)
         self.df = df[df["conjunto"] == conjunto].reset_index(drop=True)
         if self.df.empty:
@@ -171,3 +171,25 @@ class FonteUnificadaDataset(Dataset):
 
     def rotulos(self) -> list[int]:
         return (self.df["classe"].astype(int) - 1).tolist()
+
+
+class ImagensExternas(Dataset):
+    """Fotos externas de uma tabela com as colunas origem e arquivo, para avaliação.
+
+    Entrega (imagem, posição da linha). Os JPEGs são lidos já reduzidos (draft), o que
+    acelera a leitura das fotos grandes.
+    """
+
+    def __init__(self, df: pd.DataFrame, transform):
+        self.df = df.reset_index(drop=True)
+        self.transform = transform
+
+    def __len__(self) -> int:
+        return len(self.df)
+
+    def __getitem__(self, i: int):
+        linha = self.df.iloc[i]
+        with Image.open(RAIZES[linha["origem"]] / linha["arquivo"]) as im:
+            im.draft("RGB", (672, 448))
+            img = recortar_3x2(im.convert("RGB"))
+        return self.transform(img), i

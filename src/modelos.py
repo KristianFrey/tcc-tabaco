@@ -51,6 +51,6 @@ def modo_treino(modelo: nn.Module) -> None:
 
 def n_parametros(modelo: nn.Module) -> tuple[int, int]:
     """Total de parâmetros do modelo e quantos deles são treináveis."""
-    total =sum(p.numel() for p in modelo.parameters())
+    total = sum(p.numel() for p in modelo.parameters())
     treinaveis = sum(p.numel() for p in modelo.parameters() if p.requires_grad)
     return total, treinaveis

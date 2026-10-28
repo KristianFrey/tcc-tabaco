@@ -1,28 +1,8 @@
-"""Mapeamento das pastas do TLA (TV3) para os nomes das classes.
+"""Nomes das 16 classes do TLA e grupos de sintoma.
 
-Fonte: Lin et al. (2024), Frontiers in Plant Science, Tabela 1.
-Nomes em português definitivos (os mesmos usados no texto do TCC).
+As pastas do TLA são numeradas como na tabela de Lin et al. (2024). Os nomes em português
+são os da Tabela 1 do texto.
 """
-CLASSES = {
-    "1": "Queima bacteriana (Pseudomonas syringae pv. tabaci)",
-    "2": "Mancha-marrom (Alternaria)",
-    "3": "Olho-de-rã (Cercospora nicotianae)",
-    "4": "Antracnose (Colletotrichum tabacum)",
-    "5": "Mancha-alvo",
-    "6": "Canela-preta (Phytophthora nicotianae)",
-    "7": "Mosaico-do-fumo (TMV)",
-    "8": "Mosaico-do-pepino (CMV)",
-    "9": "Faixa-das-nervuras (PVY)",
-    "10": "Vira-cabeça (TSWV)",
-    "11": "Ozoniose (weather fleck)",
-    "12": "Escaldadura (sunscald)",
-    "13": "Anomalia genética",
-    "14": "Traça-da-batata (Phthorimaea operculella)",
-    "15": "Nematoides-das-galhas",
-    "16": "Saudável",
-}
-
-# Nomes curtos para figuras e tabelas
 CLASSES_CURTO = {
     "1": "Queima bacteriana",
     "2": "Mancha-marrom",
@@ -41,8 +21,8 @@ CLASSES_CURTO = {
     "15": "Nematoides-das-galhas",
     "16": "Saudável",
 }
-# D11 — grupos por tipo de sintoma visível, para a resposta em dois níveis (classe ou grupo).
-# Definidos antes de olhar o resultado no campo, pelo aspecto do sintoma na folha:
+# Grupos por tipo de sintoma visível, para a resposta em dois níveis (classe ou grupo; ver
+# src/resposta.py). Definidos antes de olhar o resultado no campo, pelo aspecto do sintoma:
 # lesões localizadas na lâmina; mosaico/clareamento/necrose de nervuras (viroses);
 # danos de clima; rastros de praga. Classes com sintoma próprio ficam sozinhas.
 GRUPOS_SINTOMA = {

@@ -1,30 +1,33 @@
-"""C8, C9 e D2 — Treino com validação cruzada.
+"""Treino com validação cruzada: uma arquitetura pré-treinada no ImageNet, nas 5 partições do TLA.
 
-Treina uma arquitetura pré-treinada em cada fold da C5, em até duas fases:
-  fase 1 (congelada): só a cabeça classificadora é treinada;
-  fase 2 (fine-tuning, opcional): a rede inteira é treinada com learning rate menor.
-
-C8: a função de perda usa pesos por classe ("balanced"), calculados no treino de cada fold.
-Parada antecipada: pela perda na validação, restaurando o melhor estado.
+Em cada partição, o treino tem até duas fases:
+  fase 1 (base congelada): só a nova camada de saída é treinada;
+  fase 2 (ajuste fino, opcional): a rede inteira é treinada, com taxa de aprendizado menor.
+A função de perda usa pesos por classe, calculados com o treino de cada partição. Cada fase
+para quando a perda na validação deixa de cair por 5 épocas, e os pesos da melhor época são
+mantidos.
 
 Saídas em results/experimentos/<id>/:
   config.json, log_epocas.csv, metricas_folds.csv, previsoes.csv,
-  por_classe.csv, matriz_confusao.csv (juntando o teste dos 5 folds), resumo.json
-E uma linha nova em results/experimentos.csv (planilha de experimentos, tarefa A2).
+  por_classe.csv, matriz_confusao.csv (juntando o teste das 5 partições), resumo.json
+e uma linha nova em results/experimentos.csv (planilha de experimentos).
 
 Exemplos:
-    # teste rápido (1 fold, 2 épocas) para ver se tudo roda
+    # teste rápido (1 partição, 2 épocas) para ver se tudo roda
     python scripts/treinar.py --folds 0 --epocas-cong 2 --tag teste
 
-    # C9 — baseline: MobileNetV2 congelada, 5 folds
+    # base congelada (só a fase 1)
     python scripts/treinar.py --arquitetura mobilenet_v2 --tag baseline
 
-    # D2 — com fine-tuning
-    python scripts/treinar.py --arquitetura mobilenet_v2 --epocas-ft 20 --tag ft
+    # modelo final: com ajuste fino, salvando os pesos
+    python scripts/treinar.py --arquitetura mobilenet_v2 --epocas-ft 20 --salvar-modelo --tag final
 
-    # D10 — D9c + augmentation estilo campo + label smoothing
-    python scripts/treinar.py --epocas-ft 20 --extra-unificado --aug-campo --suavizacao 0.1 \\
-        --salvar-modelo --tag d10
+    # modelo complementar: também com a metade "treino" do conjunto externo
+    python scripts/treinar.py --epocas-ft 20 --com-externo --salvar-modelo --tag complementar
+
+    # complementar com aumento de dados estilo campo e suavização de rótulos
+    python scripts/treinar.py --epocas-ft 20 --com-externo --aug-campo --suavizacao 0.1 \\
+        --salvar-modelo --tag complementar_aug_campo
 """
 import argparse
 import copy
@@ -104,33 +107,32 @@ def treinar_fase(modelo, dl_tr, dl_val, perda_fn, lr, epocas, paciencia, fase, f
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arquitetura", choices=list(ARQUITETURAS), default="mobilenet_v2")
-    ap.add_argument("--modo-split", default="kfold", choices=["kfold", "holdout"])
-    ap.add_argument("--folds", type=int, nargs="*", help="folds a rodar (padrão: todos)")
+    ap.add_argument("--folds", type=int, nargs="*", help="partições a rodar (padrão: todas)")
     ap.add_argument("--epocas-cong", type=int, default=30)
     ap.add_argument("--epocas-ft", type=int, default=0, help="0 = sem fine-tuning")
     ap.add_argument("--lr-cong", type=float, default=1e-3)
     ap.add_argument("--lr-ft", type=float, default=1e-4)
     ap.add_argument("--lote", type=int, default=16)
     ap.add_argument("--paciencia", type=int, default=5)
-    ap.add_argument("--sem-pesos", action="store_true", help="desliga os pesos por classe (C8)")
-    ap.add_argument("--salvar-modelo", action="store_true", help="salva os pesos de cada fold")
+    ap.add_argument("--sem-pesos", action="store_true", help="desliga os pesos por classe na função de perda")
+    ap.add_argument("--salvar-modelo", action="store_true", help="salva os pesos de cada partição")
     ap.add_argument("--tag", default="", help="rótulo livre para identificar o experimento")
-    ap.add_argument("--extra-unificado", action="store_true",
-                     help="D9c: usa só o conjunto 'treino' de results/splits/externo_unificado.csv "
-                          "(v4hx9+h7z8y deduplicados por chave) em vez de --extra.")
+    ap.add_argument("--com-externo", action="store_true",
+                    help="modelo complementar: acrescenta ao treino de cada partição a metade "
+                         "'treino' do conjunto externo (results/splits/externo_unificado.csv)")
     ap.add_argument("--aug-campo", action="store_true",
-                     help="D10: augmentation estilo campo no treino (ver src/transforms.py)")
+                    help="aumento de dados estilo campo no treino (ver src/transforms.py)")
     ap.add_argument("--suavizacao", type=float, default=0.0,
-                     help="D10: label smoothing da função de perda (0 = desligado)")
+                    help="suavização de rótulos (label smoothing) na função de perda; 0 = desligada")
     ap.add_argument("--continuar", metavar="ID",
-                     help="retoma um experimento interrompido: reaproveita os folds já salvos em "
-                          "results/experimentos/<ID> e roda só os que faltam (use os mesmos argumentos)")
+                    help="retoma um experimento interrompido: reaproveita as partições já salvas em "
+                         "results/experimentos/<ID> e roda só as que faltam (use os mesmos argumentos)")
     args = ap.parse_args()
 
-    pasta_splits = RESULTS_DIR / "splits" / args.modo_split
+    pasta_splits = RESULTS_DIR / "splits" / "kfold"
     arquivos = sorted(pasta_splits.glob("fold_*.csv"), key=lambda p: int(p.stem.split("_")[1]))
     if not arquivos:
-        sys.exit(f"Nenhum fold em {pasta_splits}. Rode antes: python scripts/c5_divisao.py")
+        sys.exit(f"Nenhuma partição em {pasta_splits}. Rode antes: python scripts/tla_dividir_particoes.py")
     folds = args.folds if args.folds else list(range(len(arquivos)))
 
     modo = "congelado" if args.epocas_ft == 0 else "finetune"
@@ -143,18 +145,18 @@ def main() -> None:
 
     tf_treino = transformacoes(treino=True, campo=args.aug_campo)
     extra_nome, ds_extra = None, None
-    if args.extra_unificado:
+    if args.com_externo:
         extra_nome = "externo_unificado"
         csv_unificado = RESULTS_DIR / "splits" / "externo_unificado.csv"
         ds_extra = FonteUnificadaDataset(csv_unificado, "treino", tf_treino)
-        print(f"D9c: +{len(ds_extra)} imagens de '{extra_nome}' (treino) em todos os folds")
+        print(f"+{len(ds_extra)} imagens externas no treino de cada partição")
 
     cfg = {**vars(args), "seed": SEED, "id": exp_id, "torch": torch.__version__}
-    cfg["extra_treino"] = extra_nome  # nome da fonte extra (usado pelo D6 para detectar contaminação)
+    cfg["extra_treino"] = extra_nome  # a avaliação externa usa isto para avisar quando o teste não é independente
     log, metricas_folds, previsoes = [], [], []
     segundos_anteriores = 0.0
     if args.continuar:
-        # Cada fold tem semente própria (SEED + fold), então retomar dá o mesmo resultado
+        # Cada partição tem semente própria (SEED + fold), então retomar dá o mesmo resultado
         # de uma rodada contínua. O config.json original é mantido.
         log = pd.read_csv(saida / "log_epocas.csv").to_dict("records")
         metricas_folds = pd.read_csv(saida / "metricas_folds.csv").to_dict("records")
@@ -162,10 +164,10 @@ def main() -> None:
         prontos = {int(m["fold"]) for m in metricas_folds}
         segundos_anteriores = sum(l["segundos"] for l in log)
         folds = [f for f in folds if f not in prontos]
-        print(f"Continuando {exp_id}: folds já prontos {sorted(prontos)}")
+        print(f"Continuando {exp_id}: partições já prontas {sorted(prontos)}")
     else:
         (saida / "config.json").write_text(json.dumps(cfg, indent=2))
-    print(f"Experimento: {exp_id}\nFolds: {folds}")
+    print(f"Experimento: {exp_id}\nPartições: {folds}")
 
     t_inicio = time.perf_counter() - segundos_anteriores
     for fold in folds:
@@ -184,7 +186,7 @@ def main() -> None:
         dl_val = DataLoader(ds_val, batch_size=args.lote)
         dl_te = DataLoader(ds_te, batch_size=args.lote)
 
-        # C8 — pesos por classe calculados com o treino deste fold (+ extra, se houver; D9)
+        # pesos por classe calculados com o treino desta partição (com as imagens externas, se houver)
         if args.sem_pesos:
             pesos = None
         else:
@@ -195,7 +197,7 @@ def main() -> None:
         modelo, cabeca = criar_modelo(args.arquitetura, N_CLASSES)
         congelar_backbone(modelo, cabeca)
         tot, trein = n_parametros(modelo)
-        print(f"\n=== Fold {fold} | treino {len(ds_tr_final)} | val {len(ds_val)} | teste {len(ds_te)} | "
+        print(f"\n=== Partição {fold} | treino {len(ds_tr_final)} | val {len(ds_val)} | teste {len(ds_te)} | "
               f"parâmetros treináveis {trein:,} de {tot:,} ===")
         treinar_fase(modelo, dl_tr, dl_val, perda_fn, args.lr_cong, args.epocas_cong,
                      args.paciencia, "congelada", fold, log)
@@ -207,14 +209,14 @@ def main() -> None:
         _, yte, pte = rodar_epoca(modelo, dl_te, perda_fn)
         m = calcular(yte, pte)
         metricas_folds.append({"fold": fold, **m})
-        print(f"  TESTE fold {fold}: acurácia {m['acuracia']:.3f} | F1 macro {m['f1_macro']:.3f} | "
+        print(f"  TESTE partição {fold}: acurácia {m['acuracia']:.3f} | F1 macro {m['f1_macro']:.3f} | "
               f"acurácia balanceada {m['acuracia_balanceada']:.3f}")
         for arq, y, p in zip(ds_te.df["arquivo"], yte, pte):
             previsoes.append({"fold": fold, "arquivo": arq, "classe_real": y + 1, "classe_prevista": p + 1})
         if args.salvar_modelo:
             torch.save(modelo.state_dict(), saida / f"modelo_fold{fold}.pt")
 
-        # salva a cada fold, para não perder nada se o treino for interrompido
+        # salva a cada partição, para não perder nada se o treino for interrompido
         pd.DataFrame(log).to_csv(saida / "log_epocas.csv", index=False)
         pd.DataFrame(metricas_folds).to_csv(saida / "metricas_folds.csv", index=False)
         pd.DataFrame(previsoes).to_csv(saida / "previsoes.csv", index=False)
@@ -247,7 +249,7 @@ def main() -> None:
     antigas = pd.read_csv(planilha) if planilha.exists() else pd.DataFrame()
     pd.concat([antigas, pd.DataFrame([linha])], ignore_index=True).to_csv(planilha, index=False)
 
-    print(f"\n=== Resultado ({len(mf)} fold(s), {resumo['minutos']} min) ===")
+    print(f"\n=== Resultado ({len(mf)} partição(ões), {resumo['minutos']} min) ===")
     for k in chaves:
         print(f"  {k:22s} {resumo[f'{k}_media']:.3f} ± {resumo[f'{k}_dp']:.3f}")
     print(f"\nArquivos em {saida}\nLinha adicionada em {planilha}")

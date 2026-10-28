@@ -1,15 +1,14 @@
-"""D4 — Custo computacional de cada arquitetura na inferência (uso do modelo).
+"""Custo de cada arquitetura para classificar uma imagem (tamanho do modelo e tempo na CPU).
 
 Mede, na CPU desta máquina, para uma imagem do tamanho usado no projeto (224×336):
   - número de parâmetros;
   - tamanho do arquivo de pesos (MB);
-  - tempo médio para classificar UMA imagem (ms), como no uso real em campo;
-  - pico aproximado de memória do processo (MB), quando disponível.
+  - tempo médio para classificar UMA imagem (ms), como no uso real em campo.
 
 O custo não depende dos pesos treinados, só da arquitetura; por isso usa as redes
 com 16 classes e pesos do ImageNet.
 
-Saída: results/tabelas/d4_custo_inferencia.csv (+ .md)
+Saída: results/tabelas/custo_inferencia.csv (+ .md)
 
 Uso:
     python scripts/custo_inferencia.py
@@ -64,10 +63,10 @@ def main() -> None:
     df = pd.DataFrame(linhas)
     saida = RESULTS_DIR / "tabelas"
     saida.mkdir(parents=True, exist_ok=True)
-    df.to_csv(saida / "d4_custo_inferencia.csv", index=False)
+    df.to_csv(saida / "custo_inferencia.csv", index=False)
     md = ["| " + " | ".join(df.columns) + " |", "|" + "---|" * len(df.columns)]
     md += ["| " + " | ".join(str(v) for v in r) + " |" for r in df.values]
-    (saida / "d4_custo_inferencia.md").write_text("\n".join(md), encoding="utf-8")
+    (saida / "custo_inferencia.md").write_text("\n".join(md), encoding="utf-8")
     print(f"\nImagem {TAMANHO[0]}×{TAMANHO[1]}, lote 1, {torch.get_num_threads()} threads\n")
     print(df.to_string(index=False))
     print(f"\nTabela salva em {saida}")

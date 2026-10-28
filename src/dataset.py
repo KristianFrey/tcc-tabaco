@@ -1,4 +1,4 @@
-"""Dataset do TLA a partir das listas geradas na C5."""
+"""Dataset da base TLA, a partir das listas de cada partição (scripts/tla_dividir_particoes.py)."""
 from pathlib import Path
 
 import pandas as pd
@@ -9,7 +9,7 @@ from src.config import TLA_RAW_DIR
 
 
 class TLADataset(Dataset):
-    """Lê um fold (results/splits/<modo>/fold_<n>.csv) e entrega um dos conjuntos.
+    """Lê uma partição (results/splits/kfold/fold_<n>.csv) e entrega um dos conjuntos.
 
     O rótulo é o número da pasta menos 1 (classes 0 a 15).
     """

@@ -1,4 +1,4 @@
-"""C6 e C7 — Pré-processamento e data augmentation.
+"""Pré-processamento e aumento de dados (data augmentation).
 
 Decisões:
 - Tamanho 224×336 (altura × largura): mantém a proporção 3:2 das imagens do TLA
@@ -9,9 +9,9 @@ Decisões:
   Matiz (hue) e saturação NÃO são alterados, porque a cor faz parte do sintoma
   (amarelecimento, manchas marrons, mosaico).
 
-D10 — augmentation "estilo campo" (campo=True, só no treino): aproxima as fotos do TLA
-das fotos de lavoura, para que o estilo da foto deixe de indicar a classe (no D9c, só
-as classes da fonte externa tinham fotos com cara de campo). Zoom mais amplo, brilho e
+Aumento "estilo campo" (campo=True, só no treino): aproxima as fotos do TLA das fotos de
+lavoura, para que o estilo da foto deixe de indicar a classe (no modelo complementar, só as
+classes presentes no conjunto externo tinham fotos com cara de campo). Zoom mais amplo, brilho e
 contraste mais fortes, desfoque e compressão JPEG. Matiz e saturação continuam intactos.
 """
 from torchvision import transforms
@@ -24,7 +24,7 @@ DESVIO_IMAGENET = [0.229, 0.224, 0.225]
 
 def transformacoes(treino: bool, normalizar: bool = True, campo: bool = False) -> transforms.Compose:
     """Redimensiona, aplica a augmentation se treino=True (estilo campo se campo=True) e normaliza."""
-    etapas =[transforms.Resize(TAMANHO)]
+    etapas = [transforms.Resize(TAMANHO)]
     if treino and campo:
         etapas += [
             transforms.RandomHorizontalFlip(),

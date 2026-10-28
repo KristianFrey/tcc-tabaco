@@ -67,7 +67,7 @@ def checar_coluna_classe(df: pd.DataFrame, rel: str, problemas: list[str], total
         return  # listagem por imagem/fold (ex.: previsoes.csv, splits/*), não por classe
     numerico = pd.to_numeric(df["classe"], errors="coerce")
     if numerico.notna().mean() < 0.5:
-        return  # "classe" aqui não é o número 1..16 (ex.: nome da pasta no C10, classes.csv)
+        return  # "classe" aqui não é o número 1..16 (ex.: nome da pasta em externo/verificacao/*/classes.csv)
     classes = numerico.dropna().astype(int)
 
     dup = sorted(set(classes[classes.duplicated()]))
@@ -99,9 +99,8 @@ def eh_matriz(colunas: list[str]) -> bool:
 def checar_matriz(df: pd.DataFrame, rel: str, problemas: list[str], total_esperado: int,
                    deve_ser_completa: bool) -> None:
     """deve_ser_completa: só as matrizes results/experimentos/*/matriz_confusao.csv cobrem
-    o TLA inteiro (k-fold nos 16 classes); as de Nível 2 (externo) têm só as classes
-    presentes naquele dataset nas linhas, embora as colunas sejam sempre as 16 — parcial
-    ali é esperado, não um bug."""
+    o TLA inteiro (validação cruzada nas 16 classes); as do conjunto externo têm nas linhas só
+    as classes presentes nele, embora as colunas sejam sempre as 16, e isso é esperado."""
     cols_ruins = [c for c in df.columns if c not in NOMES_VALIDOS]
     idx_ruins = [i for i in df.index if i not in NOMES_VALIDOS]
     if cols_ruins:
@@ -137,7 +136,7 @@ def main() -> None:
         try:
             cabecalho = pd.read_csv(caminho, nrows=0)
         except pd.errors.EmptyDataError:
-            continue  # ex.: sobreposicao_*.csv do C10 quando não há nenhuma sobreposição
+            continue  # ex.: sobreposicao_*.csv de externo_verificar.py quando não há nenhuma sobreposição
         except Exception as e:
             problemas.append(f"{rel}: não consegui ler o cabeçalho ({e})")
             continue

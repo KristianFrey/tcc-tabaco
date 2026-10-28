@@ -1,4 +1,4 @@
-"""Regra de resposta do sistema (decidida em 15/10/2026; nível de grupo acrescentado no D11).
+"""Regra de resposta do sistema: o que mostrar ao usuário a partir das probabilidades.
 
 A partir das probabilidades das 16 classes de uma imagem:
   1. classe: a classe mais provável tem confiança >= limiar -> mostra a classe;
