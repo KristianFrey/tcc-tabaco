@@ -1,0 +1,4 @@
+regra,n_imagens,acuracia,acuracia_balanceada,doentes_previstas_doenca,n_doentes,viroses_previstas_virose,n_viroses,saudaveis_previstas_doentes,n_saudaveis,previstas_vira_cabeca
+Sem blocos,460,0.20869565217391303,0.21252321259828463,423,447,240,305,9,13,95
+Blocos: média,460,0.1956521739130435,0.17689871486530717,415,447,183,305,9,13,59
+Blocos: mais confiante,460,0.18695652173913044,0.1674844336604125,412,447,182,305,10,13,51

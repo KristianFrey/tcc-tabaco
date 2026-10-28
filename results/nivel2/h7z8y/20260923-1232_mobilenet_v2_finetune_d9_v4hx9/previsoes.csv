@@ -1,0 +1,435 @@
+arquivo,classe_original,split,classe_tla,tipo,incluir,motivo,classe_prevista,confianca,nome_previsto,segunda_opcao
+test/blackshank/heijingbing (16)_jpg.rf.VvP7yKwnf6ORPeo7mzLJ.jpg,blackshank,test,6,conhecida,True,,6,0.99437153,Canela-preta,Vira-cabeça
+test/blackshank/heijingbing (28)_jpg.rf.VrgdCoGxceXi8fooOXgQ.jpg,blackshank,test,6,conhecida,True,,6,0.6986651,Canela-preta,Escaldadura
+test/blackshank/heijingbing (33)_jpg.rf.qvsWc5Tos3uTG5nWr9mt.jpg,blackshank,test,6,conhecida,True,,6,0.79487336,Canela-preta,Saudável
+test/blackshank/heijingbing (35)_jpg.rf.Q3dYVdRujzVa58hz0mf8.jpg,blackshank,test,6,conhecida,True,,6,0.95697755,Canela-preta,Escaldadura
+test/blackshank/heijingbing (6)_jpg.rf.OovysK8ZPCilru0vw2xB.jpg,blackshank,test,6,conhecida,True,,7,0.3958462,Mosaico-do-fumo,Canela-preta
+test/blackshank/heijingbing (8)_jpg.rf.wnspEofLlU9r3FFUShBD.jpg,blackshank,test,6,conhecida,True,,6,0.6757379,Canela-preta,Escaldadura
+test/CMV/haungguahuayebing (110)_jpg.rf.l2xERnK0VfTWf35yV405.jpg,CMV,test,8,conhecida,True,,8,0.8095721,Mosaico-do-pepino,Mancha-marrom
+test/CMV/haungguahuayebing (139)_jpg.rf.McWs3tumXpEMjS2hT52E.jpg,CMV,test,8,conhecida,True,,8,0.577973,Mosaico-do-pepino,Mosaico-do-fumo
+test/CMV/haungguahuayebing (149)_jpg.rf.nPIOaGHe3bfT3yd5kENu.jpg,CMV,test,8,conhecida,True,,8,0.92853355,Mosaico-do-pepino,Mancha-marrom
+test/CMV/haungguahuayebing (151)_jpg.rf.Xi9soCSdsagUqqbajqCR.jpg,CMV,test,8,conhecida,True,,8,0.9996848,Mosaico-do-pepino,Mosaico-do-fumo
+test/CMV/haungguahuayebing (16)_JPG.rf.dVVBS6B4YHMzXy0cYzTn.JPG,CMV,test,8,conhecida,True,,7,0.41882062,Mosaico-do-fumo,Mosaico-do-pepino
+test/CMV/haungguahuayebing (164)_jpg.rf.Hu2YFipKI9kxgWgIF7er.jpg,CMV,test,8,conhecida,True,,8,0.9386126,Mosaico-do-pepino,Mosaico-do-fumo
+test/CMV/haungguahuayebing (187)_jpg.rf.gWi403bBmaeo1FkHxb2p.jpg,CMV,test,8,conhecida,True,,8,0.48664075,Mosaico-do-pepino,Mosaico-do-fumo
+test/CMV/haungguahuayebing (188)_jpg.rf.sP4K88odKHysMGwWHO0d.jpg,CMV,test,8,conhecida,True,,8,0.6409699,Mosaico-do-pepino,Mosaico-do-fumo
+test/CMV/haungguahuayebing (198)_jpg.rf.izIiUoX9zuf8YFDl4v2e.jpg,CMV,test,8,conhecida,True,,8,0.97386247,Mosaico-do-pepino,Queima bacteriana
+test/CMV/haungguahuayebing (204)_jpg.rf.VLKbGb6RVnGmSmL9ZFzS.jpg,CMV,test,8,conhecida,True,,8,0.9983667,Mosaico-do-pepino,Queima bacteriana
+test/CMV/haungguahuayebing (218)_jpg.rf.O2Kkt5EM4BR1hUc7P98E.jpg,CMV,test,8,conhecida,True,,8,0.99494964,Mosaico-do-pepino,Mancha-marrom
+test/CMV/haungguahuayebing (223)_jpg.rf.TzRGcUWo1p2ZZqhsxn1N.jpg,CMV,test,8,conhecida,True,,8,0.9995712,Mosaico-do-pepino,Mancha-marrom
+test/CMV/haungguahuayebing (226)_jpg.rf.X0Cosbm4ltqRSrkAAUJh.jpg,CMV,test,8,conhecida,True,,8,0.63188756,Mosaico-do-pepino,Mosaico-do-fumo
+test/CMV/haungguahuayebing (235)_jpg.rf.Giwpr0KdZ6Ah3myTXWyx.jpg,CMV,test,8,conhecida,True,,8,0.7028648,Mosaico-do-pepino,Queima bacteriana
+test/CMV/haungguahuayebing (246)_jpg.rf.IDayf03ygIn82iCbRHLi.jpg,CMV,test,8,conhecida,True,,9,0.37753105,Faixa-das-nervuras,Mosaico-do-pepino
+test/CMV/haungguahuayebing (247)_jpg.rf.I8HI1BiAkYClIKJYSGLz.jpg,CMV,test,8,conhecida,True,,8,0.55308753,Mosaico-do-pepino,Mosaico-do-fumo
+test/CMV/haungguahuayebing (29)_JPG.rf.cG0CZf6dvOgCpCwM3adB.JPG,CMV,test,8,conhecida,True,,8,0.56402445,Mosaico-do-pepino,Queima bacteriana
+test/CMV/haungguahuayebing (42)_JPG.rf.kIUGE71uubwDGFtYKGZC.JPG,CMV,test,8,conhecida,True,,6,0.42169103,Canela-preta,Mosaico-do-fumo
+test/CMV/haungguahuayebing (45)_JPG.rf.kaH3uJ3HfYomAvE2D35p.JPG,CMV,test,8,conhecida,True,,7,0.28731865,Mosaico-do-fumo,Queima bacteriana
+test/CMV/haungguahuayebing (5)_jpg.rf.vwxrt7SpPY6rtNxGOgFI.jpg,CMV,test,8,conhecida,True,,16,0.6690251,Saudável,Mosaico-do-pepino
+test/CMV/haungguahuayebing (57)_jpg.rf.mHGo3QLjLTdFW5AZJ9lF.jpg,CMV,test,8,conhecida,True,,8,0.9182113,Mosaico-do-pepino,Faixa-das-nervuras
+test/CMV/haungguahuayebing (59)_jpg.rf.8rBeYbR1Z3FF1aMP1Cgm.jpg,CMV,test,8,conhecida,True,,8,0.99302435,Mosaico-do-pepino,Faixa-das-nervuras
+test/Healthy/images_jpg.rf.A0FSLp6mgAiM3Ab0NFbP.jpg,Healthy,test,16,conhecida,True,,1,0.32391027,Queima bacteriana,Mosaico-do-fumo
+test/Healthy/tobacco-leaf-1780x1200_webp.rf.e4BweQBJ37evwP5FMZS6.webp,Healthy,test,16,conhecida,True,,8,0.68361604,Mosaico-do-pepino,Mosaico-do-fumo
+test/PVY/malingshuYbingdubing (15)_jpg.rf.jg2r0tdKz4EVMBlO1AeD.jpg,PVY,test,9,conhecida,True,,9,0.9528,Faixa-das-nervuras,Mosaico-do-pepino
+test/PVY/malingshuYbingdubing (19)_jpg.rf.HWkDwN7Hij8w8PohbwMl.jpg,PVY,test,9,conhecida,True,,9,0.9153571,Faixa-das-nervuras,Canela-preta
+test/PVY/malingshuYbingdubing (2)_jpg.rf.z01Zgyc0cHNLvJjBqpxu.jpg,PVY,test,9,conhecida,True,,9,0.87787676,Faixa-das-nervuras,Queima bacteriana
+test/PVY/malingshuYbingdubing (24)_jpg.rf.zJsMA5YOHnqgasd7Cjag.jpg,PVY,test,9,conhecida,True,,1,0.55967146,Queima bacteriana,Faixa-das-nervuras
+test/PVY/malingshuYbingdubing (38)_jpg.rf.GKwvcWvMmRzwpfvhtWXh.jpg,PVY,test,9,conhecida,True,,9,0.96811426,Faixa-das-nervuras,Canela-preta
+test/TMV/putonghuayebing (1)_jpg.rf.NDFxZXLiW3WUKQHZJGi9.jpg,TMV,test,7,conhecida,True,,9,0.32383257,Faixa-das-nervuras,Mosaico-do-fumo
+test/TMV/putonghuayebing (6)_jpg.rf.EKnOzNZvC9Jo41S2fD9d.jpg,TMV,test,7,conhecida,True,,7,0.7914774,Mosaico-do-fumo,Faixa-das-nervuras
+test/TMV/putonghuayebing (9)_jpg.rf.qx3QPgUDfJn9gZPZSy6I.jpg,TMV,test,7,conhecida,True,,7,0.79270804,Mosaico-do-fumo,Queima bacteriana
+test/wildfire/yehuobing (12)_jpg.rf.gIZMnw7AngUcAOTY7JY8.jpg,wildfire,test,1,conhecida,True,,8,0.5751655,Mosaico-do-pepino,Queima bacteriana
+test/wildfire/yehuobing (21)_jpg.rf.Df2745N2VYsFK5YyJMdZ.jpg,wildfire,test,1,conhecida,True,,8,0.65306646,Mosaico-do-pepino,Queima bacteriana
+test/wildfire/yehuobing (33)_jpg.rf.rdqwfd7NNDKptV4hJSzJ.jpg,wildfire,test,1,conhecida,True,,1,0.95467347,Queima bacteriana,Mosaico-do-pepino
+test/wildfire/yehuobing (34)_jpg.rf.nZfAz3s7kIpEphO8V9wY.jpg,wildfire,test,1,conhecida,True,,1,0.8755848,Queima bacteriana,Mosaico-do-pepino
+test/wildfire/yehuobing (41)_jpg.rf.Ni9MHYs8rpjWJX8sQoLc.jpg,wildfire,test,1,conhecida,True,,2,0.5895649,Mancha-marrom,Queima bacteriana
+test/wildfire/yehuobing (59)_jpg.rf.LWBMytp4vNksr0MxCLyz.jpg,wildfire,test,1,conhecida,True,,1,0.47848874,Queima bacteriana,Canela-preta
+test/wildfire/yehuobing (72)_jpg.rf.T0Pi0m5Ev6w5Zonyivcv.jpg,wildfire,test,1,conhecida,True,,1,0.57250625,Queima bacteriana,Mosaico-do-pepino
+test/wildfire/yehuobing (77)_jpg.rf.QOxVxw4O1hvJQ54r8Yt6.jpg,wildfire,test,1,conhecida,True,,1,0.5256429,Queima bacteriana,Mosaico-do-pepino
+test/wildfire/yehuobing (84)_jpg.rf.4xOz36YJTTHtl0fMxtJS.jpg,wildfire,test,1,conhecida,True,,7,0.38039762,Mosaico-do-fumo,Mosaico-do-pepino
+test/wildfire/yehuobing (85)_jpg.rf.Jg4gtg7vVOhJm2PvJrOe.jpg,wildfire,test,1,conhecida,True,,1,0.65853846,Queima bacteriana,Mosaico-do-pepino
+train/bacterialwilt/qingkubing (1)_jpg.rf.NzE93qQnzjS1AhruY82j.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.6886286,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (10)_jpg.rf.1tIyh2pDoLHQiEBROKVK.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.8194114,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (12)_jpg.rf.4xMyIRWZcRCTvAbVvkH9.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.76885015,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (14)_jpg.rf.DeifBcRBSDFfboJ1GHYd.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.9719163,Canela-preta,Mosaico-do-pepino
+train/bacterialwilt/qingkubing (15)_jpg.rf.3u0jNQTBABVnKJFAW8fZ.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.81973153,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (17)_jpg.rf.geGAmwOT6MROiufgTkuY.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.9611885,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (18)_jpg.rf.ailccch86VEdrUkINqr2.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.8753889,Canela-preta,Saudável
+train/bacterialwilt/qingkubing (19)_jpg.rf.nz6kmHLz8DuuB9dN2le2.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.82287157,Canela-preta,Queima bacteriana
+train/bacterialwilt/qingkubing (2)_jpg.rf.NQ65LQlDEqQj4Wja5YdC.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.7638327,Canela-preta,Mosaico-do-pepino
+train/bacterialwilt/qingkubing (20)_jpg.rf.SEItG6zmUYtwsQWumajH.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.95882094,Canela-preta,Queima bacteriana
+train/bacterialwilt/qingkubing (21)_jpg.rf.LKeL0ah2Gw5AiIzgpV8q.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),1,0.8042679,Queima bacteriana,Nematoides-das-galhas
+train/bacterialwilt/qingkubing (23)_jpg.rf.6Kgh1CAk4TcUvRkDHwsj.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.47566533,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (3)_jpg.rf.owdmSHtkfLa4jhiWhhyt.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.93484724,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (4)_jpg.rf.1DdVVB1Poqz5rP7J55xs.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.6283076,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (5)_jpg.rf.iQhNnoDKzePjXKMYBVf5.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.69014037,Canela-preta,Mosaico-do-fumo
+train/bacterialwilt/qingkubing (6)_jpg.rf.JMejEFtRkPNqgmAGU0yB.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.9532188,Canela-preta,Vira-cabeça
+train/bacterialwilt/qingkubing (8)_jpg.rf.hmBrPR2KOT1mHElF6vJm.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.41487342,Canela-preta,Mancha-marrom
+train/bacterialwilt/qingkubing (9)_jpg.rf.ecJavTLiqGa002y403wO.jpg,bacterialwilt,train,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.90368974,Canela-preta,Vira-cabeça
+train/blackshank/heijingbing (1)_jpg.rf.pDViY0hTNnQSRbMUdbqo.jpg,blackshank,train,6,conhecida,True,,6,0.8975221,Canela-preta,Faixa-das-nervuras
+train/blackshank/heijingbing (11)_jpg.rf.0To444cJYzMLdEotK3dt.jpg,blackshank,train,6,conhecida,True,,6,0.96542466,Canela-preta,Mosaico-do-pepino
+train/blackshank/heijingbing (12)_jpg.rf.hisaoELDymcjzQal9cXb.jpg,blackshank,train,6,conhecida,True,,6,0.8795894,Canela-preta,Mosaico-do-fumo
+train/blackshank/heijingbing (15)_jpg.rf.oKjuGJjVjcROOkClz4rq.jpg,blackshank,train,6,conhecida,True,,6,0.9307939,Canela-preta,Queima bacteriana
+train/blackshank/heijingbing (17)_jpg.rf.TfaQ3skKKNjyvdSoBUBu.jpg,blackshank,train,6,conhecida,True,,6,0.92924345,Canela-preta,Mosaico-do-fumo
+train/blackshank/heijingbing (18)_jpg.rf.HfjPlHNceSKmvJQrJqqm.jpg,blackshank,train,6,conhecida,True,,6,0.9962246,Canela-preta,Mosaico-do-fumo
+train/blackshank/heijingbing (19)_jpg.rf.DucKNmFNNlKCnnTsFM7b.jpg,blackshank,train,6,conhecida,True,,6,0.8799161,Canela-preta,Mosaico-do-fumo
+train/blackshank/heijingbing (2)_jpg.rf.NsIjxbbyB6KW8LOYiZGZ.jpg,blackshank,train,6,conhecida,True,,6,0.959359,Canela-preta,Mosaico-do-fumo
+train/blackshank/heijingbing (20)_jpg.rf.9ZTUQctlMQBEQ0MlTH2T.jpg,blackshank,train,6,conhecida,True,,6,0.98076504,Canela-preta,Queima bacteriana
+train/blackshank/heijingbing (22)_jpg.rf.IG2JP7eSbvy97OaF9e5f.jpg,blackshank,train,6,conhecida,True,,6,0.8755288,Canela-preta,Mosaico-do-fumo
+train/blackshank/heijingbing (23)_jpg.rf.dX7fxCFXrnfjc3dPPEyX.jpg,blackshank,train,6,conhecida,True,,6,0.9996039,Canela-preta,Mosaico-do-pepino
+train/blackshank/heijingbing (24)_jpg.rf.D5Unkf5QvyzRceQAc30d.jpg,blackshank,train,6,conhecida,True,,6,0.99957323,Canela-preta,Saudável
+train/blackshank/heijingbing (26)_jpg.rf.BNF3pnI14h51X0pNdIHw.jpg,blackshank,train,6,conhecida,True,,6,0.99069995,Canela-preta,Faixa-das-nervuras
+train/blackshank/heijingbing (27)_jpg.rf.5hLAU2s7qRirDm81XcUd.jpg,blackshank,train,6,conhecida,True,,6,0.9416379,Canela-preta,Saudável
+train/blackshank/heijingbing (3)_jpg.rf.rdXZJA0RoniMnKdul5rW.jpg,blackshank,train,6,conhecida,True,,6,0.8943346,Canela-preta,Escaldadura
+train/blackshank/heijingbing (30)_jpg.rf.ItYigWSdY2J0ilrj9KpZ.jpg,blackshank,train,6,conhecida,True,,6,0.99824315,Canela-preta,Faixa-das-nervuras
+train/blackshank/heijingbing (31)_jpg.rf.yKbvBBFSF79iaa0Q6pZs.jpg,blackshank,train,6,conhecida,True,,6,0.6382602,Canela-preta,Faixa-das-nervuras
+train/blackshank/heijingbing (36)_jpg.rf.XFLu3dPgHdnU7oxb9R3I.jpg,blackshank,train,6,conhecida,True,,6,0.83731973,Canela-preta,Saudável
+train/blackshank/heijingbing (4)_jpg.rf.3p90z3EDOZeHwSotqlGO.jpg,blackshank,train,6,conhecida,True,,6,0.8928884,Canela-preta,Queima bacteriana
+train/blackshank/heijingbing (5)_jpg.rf.BWaQQfhoPlsw2TupDHHp.jpg,blackshank,train,6,conhecida,True,,6,0.9872568,Canela-preta,Queima bacteriana
+train/blackshank/heijingbing (7)_jpg.rf.z1f6ajVIHcg8OTei010w.jpg,blackshank,train,6,conhecida,True,,6,0.9596321,Canela-preta,Faixa-das-nervuras
+train/CMV/haungguahuayebing (1)_jpg.rf.tzqXLAl53s5uY7WPQ0R7.jpg,CMV,train,8,conhecida,True,,8,0.43381912,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (10)_jpg.rf.7Q0a4s0Qcyn8k7DcNxVf.jpg,CMV,train,8,conhecida,True,,8,0.8641006,Mosaico-do-pepino,Faixa-das-nervuras
+train/CMV/haungguahuayebing (100)_jpg.rf.v3QtAgjyX5eqxIywKWgN.jpg,CMV,train,8,conhecida,True,,8,0.5167853,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (101)_jpg.rf.3wKGEpfnhS3Cij8A3GVh.jpg,CMV,train,8,conhecida,True,,8,0.9308613,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (102)_jpg.rf.mrBONhu8LNVDgSrgPzAI.jpg,CMV,train,8,conhecida,True,,8,0.9829195,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (104)_jpg.rf.xq7oSEuAxaNgJ1uvPpuC.jpg,CMV,train,8,conhecida,True,,8,0.80049515,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (105)_jpg.rf.HqK7WYKeFKAan7qGXyT5.jpg,CMV,train,8,conhecida,True,,8,0.99755925,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (106)_jpg.rf.FWGGbuq0eEvZVm6TEosn.jpg,CMV,train,8,conhecida,True,,8,0.9462781,Mosaico-do-pepino,Faixa-das-nervuras
+train/CMV/haungguahuayebing (109)_jpg.rf.2ZI3Bj1Tg0MDbPMzihuM.jpg,CMV,train,8,conhecida,True,,8,0.9700533,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (11)_jpg.rf.KzDeZM4htMo9qRikaJTh.jpg,CMV,train,8,conhecida,True,,7,0.7620479,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (113)_jpg.rf.oFEzsHUJO2bdTrlZymmW.jpg,CMV,train,8,conhecida,True,,8,0.9829292,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (114)_jpg.rf.nMJrXO1rqxONhFFNYfvK.jpg,CMV,train,8,conhecida,True,,8,0.96806943,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (115)_jpg.rf.bURUsys4QDgB4xPsxA9q.jpg,CMV,train,8,conhecida,True,,8,0.99413794,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (117)_jpg.rf.jxZvMwMttVc8IXDdDU3x.jpg,CMV,train,8,conhecida,True,,8,0.99871063,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (119)_jpg.rf.wUeSB36ThBW6A2YduNRk.jpg,CMV,train,8,conhecida,True,,8,0.9968715,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (12)_jpg.rf.owQ6BJzNiKNuuwv3m7ed.jpg,CMV,train,8,conhecida,True,,7,0.9435543,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (120)_jpg.rf.yc5GkvJfzidv4ek7GwSz.jpg,CMV,train,8,conhecida,True,,8,0.9979882,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (121)_jpg.rf.UbBqEmKHhk84zLoihCVL.jpg,CMV,train,8,conhecida,True,,8,0.9883196,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (123)_jpg.rf.XOsn7cHoWpk7nCJ9N6zT.jpg,CMV,train,8,conhecida,True,,8,0.99964714,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (124)_jpg.rf.M6SpFv3q9MamPJZpvc2M.jpg,CMV,train,8,conhecida,True,,8,0.9900216,Mosaico-do-pepino,Canela-preta
+train/CMV/haungguahuayebing (125)_jpg.rf.JjklNq4QRWuyQhLe1kpO.jpg,CMV,train,8,conhecida,True,,8,0.89411515,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (127)_jpg.rf.WXAATE0L8Z1rZNFJJsIt.jpg,CMV,train,8,conhecida,True,,8,0.6352206,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (129)_jpg.rf.3TpquHQJAhM5nol5TIxM.jpg,CMV,train,8,conhecida,True,,8,0.88521653,Mosaico-do-pepino,Canela-preta
+train/CMV/haungguahuayebing (130)_jpg.rf.zCeZzIMmtpZFWEJ5yCcZ.jpg,CMV,train,8,conhecida,True,,8,0.5903872,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (131)_jpg.rf.0hQgna8UuPWUbKtrPIi7.jpg,CMV,train,8,conhecida,True,,8,0.6547265,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (132)_jpg.rf.48cfNxt0GzTzJXDphayy.jpg,CMV,train,8,conhecida,True,,8,0.98232955,Mosaico-do-pepino,Canela-preta
+train/CMV/haungguahuayebing (135)_jpg.rf.zlU5g5FfxGTsm4xhfgDk.jpg,CMV,train,8,conhecida,True,,8,0.7202575,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (136)_jpg.rf.FRYBTnl6NhYYtYqRXf2c.jpg,CMV,train,8,conhecida,True,,8,0.7762619,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (137)_jpg.rf.eByWWx7X92UR2zmL9949.jpg,CMV,train,8,conhecida,True,,8,0.56364995,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (138)_jpg.rf.fZFhvcHFc4gCv71maxsc.jpg,CMV,train,8,conhecida,True,,8,0.751832,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (140)_jpg.rf.MYKpjTifiiqb1LZXr7GP.jpg,CMV,train,8,conhecida,True,,8,0.5592985,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (141)_jpg.rf.9eZA3v48y8XD7oJxBHnP.jpg,CMV,train,8,conhecida,True,,8,0.95350826,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (143)_jpg.rf.XQOAUe1n4TagEGG9Vp4I.jpg,CMV,train,8,conhecida,True,,8,0.49343473,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (146)_jpg.rf.AxXYozack8Wm4UR3N8wZ.jpg,CMV,train,8,conhecida,True,,7,0.73241425,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (148)_jpg.rf.IK31tAdOO6I4LW8BG6a8.jpg,CMV,train,8,conhecida,True,,8,0.53726435,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (150)_jpg.rf.VH2gheO2HQcPgh5cgfh3.jpg,CMV,train,8,conhecida,True,,7,0.43701434,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (152)_jpg.rf.BRwVGOjHi3UjbTTFnhog.jpg,CMV,train,8,conhecida,True,,8,0.8840839,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (153)_jpg.rf.rRrwTvOztmHOKZsdoPs9.jpg,CMV,train,8,conhecida,True,,8,0.97307014,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (154)_jpg.rf.Wzin2Pg5gTSvf0UZTp8v.jpg,CMV,train,8,conhecida,True,,8,0.9363715,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (155)_jpg.rf.6oJ5otU669mZNmKO7zvO.jpg,CMV,train,8,conhecida,True,,8,0.99667203,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (156)_jpg.rf.DAfoiLupLlmnIX18k8C5.jpg,CMV,train,8,conhecida,True,,8,0.99839103,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (157)_jpg.rf.q2LGBAFGWizHwxAKNRBN.jpg,CMV,train,8,conhecida,True,,8,0.91729486,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (158)_jpg.rf.ayALwdKxipXwhe27SKRU.jpg,CMV,train,8,conhecida,True,,8,0.9963522,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (160)_jpg.rf.NcGf1Evu5BJR9UYn8Mox.jpg,CMV,train,8,conhecida,True,,8,0.7161827,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (165)_jpg.rf.Q8xOVofVvZ3vkYUUClUt.jpg,CMV,train,8,conhecida,True,,8,0.9875736,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (166)_jpg.rf.k4hJuKKAKC6D8JKW7dKf.jpg,CMV,train,8,conhecida,True,,8,0.9979273,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (167)_jpg.rf.nIRdXGVAjMJRNLwTfCyR.jpg,CMV,train,8,conhecida,True,,8,0.99627745,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (169)_jpg.rf.FPSKc2tN7Pl9pHKckwUm.jpg,CMV,train,8,conhecida,True,,8,0.7007584,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (17)_JPG.rf.IZLxWygsFnvaR5iHRzrv.JPG,CMV,train,8,conhecida,True,,8,0.94753265,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (170)_jpg.rf.lYceHLA0MPCD4KkgG2vh.jpg,CMV,train,8,conhecida,True,,8,0.99327815,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (171)_jpg.rf.KfLeRbH6PTgA34StKfuF.jpg,CMV,train,8,conhecida,True,,8,0.53285664,Mosaico-do-pepino,Saudável
+train/CMV/haungguahuayebing (172)_jpg.rf.PST47EURuhARy6UJntNJ.jpg,CMV,train,8,conhecida,True,,8,0.9677619,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (173)_jpg.rf.vmI25lnuR2Si8ce3Em5f.jpg,CMV,train,8,conhecida,True,,8,0.9302508,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (174)_jpg.rf.7siImPTxWEgQioIWmnMT.jpg,CMV,train,8,conhecida,True,,8,0.64987797,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (175)_jpg.rf.4jyljq9Ak3RZ5d0Sren4.jpg,CMV,train,8,conhecida,True,,8,0.99814636,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (176)_jpg.rf.xCEXynO1QeoXMOtAM7nj.jpg,CMV,train,8,conhecida,True,,8,0.6862773,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (178)_jpg.rf.A3j6njTZCSjXpm8epR8t.jpg,CMV,train,8,conhecida,True,,8,0.6840233,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (179)_jpg.rf.tNT6wttbEbgcORArbZsL.jpg,CMV,train,8,conhecida,True,,8,0.8752343,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (18)_JPG.rf.CoooKkHmuUlMxaw8UW3V.JPG,CMV,train,8,conhecida,True,,7,0.48882127,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (180)_jpg.rf.vm1v8JPmjkSw8rSw6hER.jpg,CMV,train,8,conhecida,True,,8,0.85388947,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (183)_jpg.rf.SfnOzoKPZZtGXsCGR5PY.jpg,CMV,train,8,conhecida,True,,8,0.6974831,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (185)_jpg.rf.fnKxaDNdBORvezas3lA9.jpg,CMV,train,8,conhecida,True,,8,0.60588473,Mosaico-do-pepino,Saudável
+train/CMV/haungguahuayebing (189)_jpg.rf.0TakrEpnZyMCab1pRe0M.jpg,CMV,train,8,conhecida,True,,8,0.5946019,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (19)_JPG.rf.6qh5xQeqyTMyqIgdjO3F.JPG,CMV,train,8,conhecida,True,,8,0.5248483,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (190)_jpg.rf.OedzKaCcEIfcs1jQMyr8.jpg,CMV,train,8,conhecida,True,,8,0.9961573,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (193)_jpg.rf.Gb7RjXMG33sCuGViVDPZ.jpg,CMV,train,8,conhecida,True,,8,0.99282914,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (195)_jpg.rf.zUGbGsCILmYYO8MM9qbQ.jpg,CMV,train,8,conhecida,True,,8,0.9805195,Mosaico-do-pepino,Faixa-das-nervuras
+train/CMV/haungguahuayebing (197)_jpg.rf.YxLXNbghNM69K39gleCi.jpg,CMV,train,8,conhecida,True,,8,0.99943477,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (199)_jpg.rf.i1hbH9s7TwqHcFWl6abx.jpg,CMV,train,8,conhecida,True,,8,0.9058798,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (2)_jpg.rf.gd9Q4OlXyfjDP3DeavVJ.jpg,CMV,train,8,conhecida,True,,8,0.9797252,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (200)_jpg.rf.V0Tng9cdULjOp0W9lV41.jpg,CMV,train,8,conhecida,True,,8,0.92608815,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (201)_jpg.rf.fPeqfqFouwTI0JAE0W4l.jpg,CMV,train,8,conhecida,True,,8,0.97489274,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (202)_jpg.rf.vndK9YLRzUWmbcXuRLlM.jpg,CMV,train,8,conhecida,True,,8,0.6015502,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (206)_jpg.rf.gXgXGIHG5dxh479fifNT.jpg,CMV,train,8,conhecida,True,,1,0.5259983,Queima bacteriana,Mosaico-do-pepino
+train/CMV/haungguahuayebing (209)_jpg.rf.UqPPS8Pb8u9ktjEEGQ29.jpg,CMV,train,8,conhecida,True,,8,0.8217921,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (21)_JPG.rf.Z9LdcUZEJbjtTLNx4AuW.JPG,CMV,train,8,conhecida,True,,8,0.6476859,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (210)_jpg.rf.bIzN6kDoFlb0PnJNhv34.jpg,CMV,train,8,conhecida,True,,8,0.97832316,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (211)_jpg.rf.NZs9Suf1uzcCy6nM7iLE.jpg,CMV,train,8,conhecida,True,,8,0.9464204,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (212)_jpg.rf.06jzEJmWTvjP2B1hZ2qv.jpg,CMV,train,8,conhecida,True,,8,0.9997736,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (213)_jpg.rf.z6OONJk1LbYIl9z1CeC1.jpg,CMV,train,8,conhecida,True,,8,0.60281134,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (214)_jpg.rf.8HjrxPMDODGefzNLSlmR.jpg,CMV,train,8,conhecida,True,,8,0.7504762,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (215)_jpg.rf.oZ0FtxLVDwexizC1YVcZ.jpg,CMV,train,8,conhecida,True,,8,0.8528649,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (217)_jpg.rf.b04G9jaB6yFDPTNNWKiF.jpg,CMV,train,8,conhecida,True,,8,0.7382337,Mosaico-do-pepino,Faixa-das-nervuras
+train/CMV/haungguahuayebing (219)_jpg.rf.9LvCePEWafTytFFwb0BO.jpg,CMV,train,8,conhecida,True,,8,0.66859406,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (22)_JPG.rf.Ud3nKUJ2151kl6XK3o8w.JPG,CMV,train,8,conhecida,True,,8,0.6335844,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (221)_jpg.rf.uOs0dSywXveTqe1TU8L9.jpg,CMV,train,8,conhecida,True,,1,0.56839544,Queima bacteriana,Mosaico-do-pepino
+train/CMV/haungguahuayebing (222)_jpg.rf.pEbOF8Y4sUMdw0B58WiG.jpg,CMV,train,8,conhecida,True,,8,0.8816136,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (224)_jpg.rf.DuqLriIILJQpQv3G2IE1.jpg,CMV,train,8,conhecida,True,,1,0.5731781,Queima bacteriana,Mosaico-do-pepino
+train/CMV/haungguahuayebing (225)_jpg.rf.4VxobRBAqgsth0OoCDmw.jpg,CMV,train,8,conhecida,True,,8,0.9633395,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (227)_jpg.rf.Inpk7ld5rVeT0AN7tCC8.jpg,CMV,train,8,conhecida,True,,8,0.7661591,Mosaico-do-pepino,Nematoides-das-galhas
+train/CMV/haungguahuayebing (228)_jpg.rf.9TsmCPvCMzeQpmYw9MAD.jpg,CMV,train,8,conhecida,True,,8,0.77625346,Mosaico-do-pepino,Vira-cabeça
+train/CMV/haungguahuayebing (229)_jpg.rf.z8LCYnwo4ck84Nn7yWVB.jpg,CMV,train,8,conhecida,True,,8,0.82081795,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (230)_jpg.rf.eyzBobGemxElhUVSZcwb.jpg,CMV,train,8,conhecida,True,,1,0.5729245,Queima bacteriana,Mosaico-do-pepino
+train/CMV/haungguahuayebing (231)_jpg.rf.atsWo3fNa3Fiosbd7OgZ.jpg,CMV,train,8,conhecida,True,,8,0.6167789,Mosaico-do-pepino,Faixa-das-nervuras
+train/CMV/haungguahuayebing (233)_JPG.rf.Xu42edTnDSfDllR8gKna.JPG,CMV,train,8,conhecida,True,,7,0.6109355,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (236)_jpg.rf.523bTERv8aSbMHi4EbeW.jpg,CMV,train,8,conhecida,True,,8,0.41427296,Mosaico-do-pepino,Canela-preta
+train/CMV/haungguahuayebing (237)_jpg.rf.tITxgDfAfC46zfxYxA61.jpg,CMV,train,8,conhecida,True,,8,0.5326785,Mosaico-do-pepino,Faixa-das-nervuras
+train/CMV/haungguahuayebing (238)_jpg.rf.u1UTBhAup49PYK2vBlDd.jpg,CMV,train,8,conhecida,True,,9,0.8506735,Faixa-das-nervuras,Queima bacteriana
+train/CMV/haungguahuayebing (239)_jpg.rf.GkIfyEbMSWiMFd2cqqlk.jpg,CMV,train,8,conhecida,True,,8,0.6378697,Mosaico-do-pepino,Canela-preta
+train/CMV/haungguahuayebing (24)_JPG.rf.SNGdYHjt8wwFpWfnhaQB.JPG,CMV,train,8,conhecida,True,,8,0.9816632,Mosaico-do-pepino,Faixa-das-nervuras
+train/CMV/haungguahuayebing (240)_jpg.rf.ChZvQrnV69X2S0sbsv9q.jpg,CMV,train,8,conhecida,True,,8,0.8140377,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (241)_jpg.rf.Pv1rrt9ktSsMbENUSxMU.jpg,CMV,train,8,conhecida,True,,9,0.92864096,Faixa-das-nervuras,Mosaico-do-fumo
+train/CMV/haungguahuayebing (242)_jpg.rf.Vws5FM7Svoo89TCyBJ9w.jpg,CMV,train,8,conhecida,True,,8,0.4985692,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (243)_jpg.rf.GHbzFpydKQGo7MtBOOwG.jpg,CMV,train,8,conhecida,True,,8,0.736123,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (244)_jpg.rf.DTmvkQJZGRs7SyaRxzAL.jpg,CMV,train,8,conhecida,True,,8,0.7091919,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (249)_jpg.rf.WKAU23LnkUw9MLbahtL0.jpg,CMV,train,8,conhecida,True,,8,0.58477056,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (25)_JPG.rf.HpjIe9IEEd9fVc4pPhWn.JPG,CMV,train,8,conhecida,True,,6,0.37154528,Canela-preta,Mosaico-do-fumo
+train/CMV/haungguahuayebing (28)_JPG.rf.9P8Jp14ASH9lGYthciCp.JPG,CMV,train,8,conhecida,True,,8,0.925671,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (3)_jpg.rf.u0OuUMaHL3jiQ3nsBG2l.jpg,CMV,train,8,conhecida,True,,8,0.36961454,Mosaico-do-pepino,Canela-preta
+train/CMV/haungguahuayebing (31)_JPG.rf.E3LJMOyavQsAmqKbMjIt.JPG,CMV,train,8,conhecida,True,,8,0.978656,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (34)_JPG.rf.sz6g82yEVVq5CWw7Kv5T.JPG,CMV,train,8,conhecida,True,,8,0.5983026,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (35)_JPG.rf.tq9ZeNSO09g5hNNvCDtk.JPG,CMV,train,8,conhecida,True,,7,0.8162571,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (36)_JPG.rf.dQePGEkkAQgYpLSCl7Pd.JPG,CMV,train,8,conhecida,True,,8,0.7051962,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (37)_JPG.rf.jKLPxJ2GVmnJPZlszNta.JPG,CMV,train,8,conhecida,True,,9,0.34930754,Faixa-das-nervuras,Mosaico-do-pepino
+train/CMV/haungguahuayebing (38)_JPG.rf.biWqsIjxqSkyJA4NXowA.JPG,CMV,train,8,conhecida,True,,7,0.7326212,Mosaico-do-fumo,Canela-preta
+train/CMV/haungguahuayebing (39)_JPG.rf.LGkCVkEd7TYeEFZrDuZY.JPG,CMV,train,8,conhecida,True,,7,0.46887597,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (4)_jpg.rf.6MDtL8kWnO8DLdMYLAl1.jpg,CMV,train,8,conhecida,True,,8,0.5962869,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (40)_JPG.rf.0vVq1aiiAr3QQNtwxt3M.JPG,CMV,train,8,conhecida,True,,8,0.70960283,Mosaico-do-pepino,Queima bacteriana
+train/CMV/haungguahuayebing (41)_JPG.rf.aL2QClT7ZkHNyQcZ6bAX.JPG,CMV,train,8,conhecida,True,,1,0.25611943,Queima bacteriana,Canela-preta
+train/CMV/haungguahuayebing (43)_JPG.rf.coc9A3ZkiSuNxnkRLkTz.JPG,CMV,train,8,conhecida,True,,1,0.66825426,Queima bacteriana,Mosaico-do-pepino
+train/CMV/haungguahuayebing (44)_JPG.rf.ZYrDzm73bZywGVEAbTsu.JPG,CMV,train,8,conhecida,True,,8,0.52745754,Mosaico-do-pepino,Mancha-marrom
+train/CMV/haungguahuayebing (46)_JPG.rf.XYeLh1r1xnSWishkbQoD.JPG,CMV,train,8,conhecida,True,,7,0.5280367,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (47)_JPG.rf.Ta4NOo5gVIx8SKcL6s5B.JPG,CMV,train,8,conhecida,True,,7,0.47146732,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (50)_jpg.rf.Lhk8RaFSHuoRe6BQMKFF.jpg,CMV,train,8,conhecida,True,,9,0.5466732,Faixa-das-nervuras,Mosaico-do-pepino
+train/CMV/haungguahuayebing (51)_jpg.rf.qEkpT9xhz7GbjYD6LPxS.jpg,CMV,train,8,conhecida,True,,8,0.5188549,Mosaico-do-pepino,Vira-cabeça
+train/CMV/haungguahuayebing (53)_jpg.rf.Mk0epkKuAV9ZFsCnUC2G.jpg,CMV,train,8,conhecida,True,,7,0.7154245,Mosaico-do-fumo,Mosaico-do-pepino
+train/CMV/haungguahuayebing (54)_jpg.rf.0zDwoagRZQTklhUsubjs.jpg,CMV,train,8,conhecida,True,,16,0.5586211,Saudável,Faixa-das-nervuras
+train/CMV/haungguahuayebing (55)_jpg.rf.dIQuW8VyKDmfM2uxuyo9.jpg,CMV,train,8,conhecida,True,,9,0.38802516,Faixa-das-nervuras,Saudável
+train/CMV/haungguahuayebing (58)_jpg.rf.BcCr8LxJqyUARLu9MbKa.jpg,CMV,train,8,conhecida,True,,8,0.99932086,Mosaico-do-pepino,Faixa-das-nervuras
+train/CMV/haungguahuayebing (6)_jpg.rf.LidZ1Ec1Rs1Lx4irvZ4S.jpg,CMV,train,8,conhecida,True,,9,0.5097169,Faixa-das-nervuras,Mosaico-do-pepino
+train/CMV/haungguahuayebing (60)_jpg.rf.iqZGUPWR9C7ElhjZzNsm.jpg,CMV,train,8,conhecida,True,,9,0.6150587,Faixa-das-nervuras,Mosaico-do-pepino
+train/CMV/haungguahuayebing (61)_jpg.rf.Q2V9ETs6T34GaRCPHGtk.jpg,CMV,train,8,conhecida,True,,8,0.9060896,Mosaico-do-pepino,Mosaico-do-fumo
+train/CMV/haungguahuayebing (79)_jpg.rf.14xl0lFg7McUmxoxZ4XW.jpg,CMV,train,8,conhecida,True,,8,0.96967375,Mosaico-do-pepino,Queima bacteriana
+train/Healthy/healthy (1)_jpg.rf.N9yVWf4frA8H27JZHxiA.jpg,Healthy,train,16,conhecida,True,,16,0.46664327,Saudável,Canela-preta
+train/Healthy/healthy (11)_jpg.rf.tiGaaeG3wB7EFM8MlaLU.jpg,Healthy,train,16,conhecida,True,,1,0.53415936,Queima bacteriana,Faixa-das-nervuras
+train/Healthy/healthy (2)_jpg.rf.93WecGNu6bdGjxyKbsHM.jpg,Healthy,train,16,conhecida,True,,7,0.36362308,Mosaico-do-fumo,Mosaico-do-pepino
+train/Healthy/healthy-18-_jpg.rf.chKoyaSVG7g3i2js2QC2.jpg,Healthy,train,16,conhecida,True,,7,0.41784278,Mosaico-do-fumo,Mancha-marrom
+train/Healthy/healthy-5-_jpg.rf.ikh3OwL3fcHvaKofG1Yb.jpg,Healthy,train,16,conhecida,True,,9,0.43265238,Faixa-das-nervuras,Mosaico-do-pepino
+train/Healthy/images_jpg.rf.bypBDUPaKcxe1poiA7k8.jpg,Healthy,train,16,conhecida,True,,7,0.59412605,Mosaico-do-fumo,Queima bacteriana
+train/Healthy/istockphoto-1417321002-612x612_jpg.rf.A13hAtYv66tsHan3eQZR.jpg,Healthy,train,16,conhecida,True,,8,0.2993458,Mosaico-do-pepino,Faixa-das-nervuras
+train/Healthy/Plants-tobacco-potential-modification-pharming-production-compounds_webp.rf.j0iR7FeB1vTG8cx2VXYd.webp,Healthy,train,16,conhecida,True,,9,0.570654,Faixa-das-nervuras,Canela-preta
+train/Healthy/tobacco_7000_jpg.rf.f8RxXbuz6ul9YNPoTpDj.jpg,Healthy,train,16,conhecida,True,,16,0.7794806,Saudável,Faixa-das-nervuras
+train/PVY/malingshuYbingdubing (11)_jpg.rf.jDJuk4knqGNhGGBV7w3d.jpg,PVY,train,9,conhecida,True,,9,0.96468985,Faixa-das-nervuras,Canela-preta
+train/PVY/malingshuYbingdubing (13)_jpg.rf.DMijW71RQs9HN7mQw92G.jpg,PVY,train,9,conhecida,True,,9,0.7675699,Faixa-das-nervuras,Mosaico-do-pepino
+train/PVY/malingshuYbingdubing (14)_jpg.rf.LCu3FEvfLovA6sXuJBqe.jpg,PVY,train,9,conhecida,True,,9,0.7021847,Faixa-das-nervuras,Mosaico-do-fumo
+train/PVY/malingshuYbingdubing (16)_jpg.rf.DDPlO2JWw8RsiH7ya7xm.jpg,PVY,train,9,conhecida,True,,9,0.75431216,Faixa-das-nervuras,Mosaico-do-fumo
+train/PVY/malingshuYbingdubing (17)_jpg.rf.FXzF2jY7USipAXyfYm4x.jpg,PVY,train,9,conhecida,True,,9,0.98954105,Faixa-das-nervuras,Mosaico-do-pepino
+train/PVY/malingshuYbingdubing (20)_jpg.rf.dAb3m9fZ1h8qvjVBDjYY.jpg,PVY,train,9,conhecida,True,,9,0.9963414,Faixa-das-nervuras,Canela-preta
+train/PVY/malingshuYbingdubing (22)_jpg.rf.yoVwYaVNvojkLTS1T1J0.jpg,PVY,train,9,conhecida,True,,9,0.7872094,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (23)_jpg.rf.lLRqta1EDqImOpL3NsiK.jpg,PVY,train,9,conhecida,True,,9,0.9920313,Faixa-das-nervuras,Mosaico-do-pepino
+train/PVY/malingshuYbingdubing (25)_jpg.rf.NJZxy1WcRvno2SY7t8oG.jpg,PVY,train,9,conhecida,True,,9,0.9108507,Faixa-das-nervuras,Mosaico-do-pepino
+train/PVY/malingshuYbingdubing (26)_jpg.rf.Pnrqos550Jh4E2MaOM9M.jpg,PVY,train,9,conhecida,True,,9,0.94075793,Faixa-das-nervuras,Mosaico-do-fumo
+train/PVY/malingshuYbingdubing (27)_jpg.rf.FTfKdyEzjBY1LumineMp.jpg,PVY,train,9,conhecida,True,,9,0.7290039,Faixa-das-nervuras,Mosaico-do-pepino
+train/PVY/malingshuYbingdubing (28)_jpg.rf.dAAebTeubqGZ2fbOqlSe.jpg,PVY,train,9,conhecida,True,,9,0.95020026,Faixa-das-nervuras,Mosaico-do-fumo
+train/PVY/malingshuYbingdubing (29)_jpg.rf.5dmHxsUaFuQGDc4s026L.jpg,PVY,train,9,conhecida,True,,9,0.7670748,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (3)_jpg.rf.F6eP82uPv9UuMfFmRvnV.jpg,PVY,train,9,conhecida,True,,1,0.50666016,Queima bacteriana,Faixa-das-nervuras
+train/PVY/malingshuYbingdubing (30)_jpg.rf.F2qi1c65m6F0C3TP9q3u.jpg,PVY,train,9,conhecida,True,,9,0.9581477,Faixa-das-nervuras,Mosaico-do-pepino
+train/PVY/malingshuYbingdubing (31)_jpg.rf.KxoZkIHk3h7Cn8Xrr2xK.jpg,PVY,train,9,conhecida,True,,9,0.9555687,Faixa-das-nervuras,Vira-cabeça
+train/PVY/malingshuYbingdubing (32)_jpg.rf.kq7B3pYMeUzJBbAiB4Gs.jpg,PVY,train,9,conhecida,True,,16,0.50423306,Saudável,Faixa-das-nervuras
+train/PVY/malingshuYbingdubing (34)_jpg.rf.4UurJgPN9PFQKyMO1ptM.jpg,PVY,train,9,conhecida,True,,7,0.29154882,Mosaico-do-fumo,Faixa-das-nervuras
+train/PVY/malingshuYbingdubing (4)_jpg.rf.UBduvbE2djU80NvKkRH8.jpg,PVY,train,9,conhecida,True,,9,0.77924544,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (40)_jpg.rf.FyyIr53g2xHhSRts5Bm6.jpg,PVY,train,9,conhecida,True,,9,0.782292,Faixa-das-nervuras,Mosaico-do-fumo
+train/PVY/malingshuYbingdubing (41)_jpg.rf.8xitOuANkPWh6wvB1wsh.jpg,PVY,train,9,conhecida,True,,9,0.9356904,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (42)_jpg.rf.rFkXM9IJBz3TRcnUVHiA.jpg,PVY,train,9,conhecida,True,,9,0.97866327,Faixa-das-nervuras,Vira-cabeça
+train/PVY/malingshuYbingdubing (43)_jpg.rf.53NwVKRTuwfRbHJyOPPP.jpg,PVY,train,9,conhecida,True,,9,0.9922498,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (44)_jpg.rf.LyLvOiUBvxCZ70wjuOdd.jpg,PVY,train,9,conhecida,True,,7,0.45335966,Mosaico-do-fumo,Faixa-das-nervuras
+train/PVY/malingshuYbingdubing (45)_jpg.rf.PxpbfS2H4TbQsLqPWbD1.jpg,PVY,train,9,conhecida,True,,9,0.8048004,Faixa-das-nervuras,Mosaico-do-pepino
+train/PVY/malingshuYbingdubing (46)_jpg.rf.a7uXy45EdEeo8FmEqiuF.jpg,PVY,train,9,conhecida,True,,1,0.4402605,Queima bacteriana,Mosaico-do-fumo
+train/PVY/malingshuYbingdubing (48)_jpg.rf.J5RdOomrv4eSs4OBa9aX.jpg,PVY,train,9,conhecida,True,,9,0.77914226,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (5)_jpg.rf.QXWfYUoMwUxzhENSpMsf.jpg,PVY,train,9,conhecida,True,,1,0.8020517,Queima bacteriana,Faixa-das-nervuras
+train/PVY/malingshuYbingdubing (6)_jpg.rf.FiRrTnozXjabPNu5yD4m.jpg,PVY,train,9,conhecida,True,,9,0.6668843,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (7)_jpg.rf.ibL5Zx3gdwzImuq0JNyf.jpg,PVY,train,9,conhecida,True,,9,0.7136856,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (8)_jpg.rf.NHgkgDdTCoJHt3xfUQPa.jpg,PVY,train,9,conhecida,True,,9,0.90187657,Faixa-das-nervuras,Queima bacteriana
+train/PVY/malingshuYbingdubing (9)_jpg.rf.TWh7EXkQ09CZQ2b9KYIH.jpg,PVY,train,9,conhecida,True,,9,0.926935,Faixa-das-nervuras,Mosaico-do-pepino
+train/Tagetspot/OIP (1)_jpg.rf.DaIlj3JZj2PqHV70fnIE.jpg,Tagetspot,train,5,conhecida,True,,1,0.81555617,Queima bacteriana,Olho-de-rã
+train/Tagetspot/tabac245_jpg.rf.vqGwB17k0UGyLLMkJqqh.jpg,Tagetspot,train,5,conhecida,True,,6,0.36864737,Canela-preta,Mancha-alvo
+train/TMV/haungguahuayebing (8)_jpg.rf.DFRlwUYetwDpNXSqXyKj.jpg,TMV,train,7,conhecida,True,,7,0.78251255,Mosaico-do-fumo,Mosaico-do-pepino
+train/TMV/putonghuayebing (11)_jpg.rf.jCAdclTGqdXdOsgIHWCy.jpg,TMV,train,7,conhecida,True,,7,0.95269996,Mosaico-do-fumo,Mosaico-do-pepino
+train/TMV/putonghuayebing (13)_jpg.rf.CY1vYFCBHfcot5w0ZTrt.jpg,TMV,train,7,conhecida,True,,7,0.9070032,Mosaico-do-fumo,Mosaico-do-pepino
+train/TMV/putonghuayebing (15)_jpg.rf.KyltCkGKllMWRMeVOl1B.jpg,TMV,train,7,conhecida,True,,7,0.8842241,Mosaico-do-fumo,Vira-cabeça
+train/TMV/putonghuayebing (16)_jpg.rf.pYNdbJcM2ZAdglfJN39O.jpg,TMV,train,7,conhecida,True,,7,0.9611204,Mosaico-do-fumo,Mosaico-do-pepino
+train/TMV/putonghuayebing (18)_jpg.rf.LxJisdNYPp5D9UyMwrG6.jpg,TMV,train,7,conhecida,True,,7,0.93719065,Mosaico-do-fumo,Mosaico-do-pepino
+train/TMV/putonghuayebing (2)_jpg.rf.F0CNQVPhCFdW1xAFFEec.jpg,TMV,train,7,conhecida,True,,7,0.69387597,Mosaico-do-fumo,Faixa-das-nervuras
+train/TMV/putonghuayebing (4)_jpg.rf.nLEYIF3pl8tFVf86lgZq.jpg,TMV,train,7,conhecida,True,,6,0.67639816,Canela-preta,Mancha-marrom
+train/TMV/putonghuayebing (5)_jpg.rf.ufgUYHizsxLSMfG3dzHR.jpg,TMV,train,7,conhecida,True,,7,0.94291973,Mosaico-do-fumo,Mosaico-do-pepino
+train/wildfire/haungguahuayebing (13)_jpg.rf.xNkBbk7mvBNZTBc58x8x.jpg,wildfire,train,1,conhecida,True,,7,0.4929847,Mosaico-do-fumo,Mosaico-do-pepino
+train/wildfire/yehuobing (1)_jpg.rf.0ZqKgqfw4Fm9fmmrcHRm.jpg,wildfire,train,1,conhecida,True,,1,0.6137181,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (10)_jpg.rf.pkCrwvAXqGq4CnP6EGTN.jpg,wildfire,train,1,conhecida,True,,1,0.66972446,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (101)_jpg.rf.2Amx0jjGY25aBmxktTL8.jpg,wildfire,train,1,conhecida,True,,8,0.61474377,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (103)_jpg.rf.dXdOSzHcuouYG1fCrLDR.jpg,wildfire,train,1,conhecida,True,,1,0.9497868,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (13)_jpg.rf.pVi6FF4wTuABXKY7UB2m.jpg,wildfire,train,1,conhecida,True,,1,0.37195197,Queima bacteriana,Vira-cabeça
+train/wildfire/yehuobing (15)_jpg.rf.v56ROPQkPh1GMxMg0qLw.jpg,wildfire,train,1,conhecida,True,,1,0.37989238,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (16)_jpg.rf.iJxbRqFdRWVlCbR5myS0.jpg,wildfire,train,1,conhecida,True,,1,0.7310442,Queima bacteriana,Mosaico-do-fumo
+train/wildfire/yehuobing (17)_jpg.rf.bKX3tzgczVzGcRTdYWAh.jpg,wildfire,train,1,conhecida,True,,1,0.9218127,Queima bacteriana,Mancha-marrom
+train/wildfire/yehuobing (19)_jpg.rf.ybg5wepqF6kIvWEYZBaV.jpg,wildfire,train,1,conhecida,True,,1,0.70710415,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (20)_jpg.rf.IkGiEC1YP92QH2tDI6kg.jpg,wildfire,train,1,conhecida,True,,1,0.61159384,Queima bacteriana,Ozoniose
+train/wildfire/yehuobing (22)_jpg.rf.XE9cB1SMJJ6V8Ruq1COh.jpg,wildfire,train,1,conhecida,True,,1,0.8261485,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (23)_jpg.rf.Z0ags6M5TFK4pdPhVIeB.jpg,wildfire,train,1,conhecida,True,,1,0.90673333,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (25)_jpg.rf.o49sPbnrfTPBeTH79Tx3.jpg,wildfire,train,1,conhecida,True,,1,0.9746108,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (26)_jpg.rf.8pY7O0Tpy3YNmM2e3b6M.jpg,wildfire,train,1,conhecida,True,,1,0.64758795,Queima bacteriana,Canela-preta
+train/wildfire/yehuobing (27)_jpg.rf.qgRisgJdVqNiVb8QptXd.jpg,wildfire,train,1,conhecida,True,,8,0.64237696,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (28)_jpg.rf.T2VlHmKLHpdxVy4Erro8.jpg,wildfire,train,1,conhecida,True,,1,0.4808032,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (29)_jpg.rf.TcTQiXHe5q1qzvkVhXE8.jpg,wildfire,train,1,conhecida,True,,8,0.84276104,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (3)_jpg.rf.3qFzLy3cYxPVjOgGOoHq.jpg,wildfire,train,1,conhecida,True,,1,0.57767236,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (30)_jpg.rf.PHv7AHd1DJdAdMU0ikQ2.jpg,wildfire,train,1,conhecida,True,,8,0.5550687,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (31)_jpg.rf.lA2DUSAsG4GO69w5aVMg.jpg,wildfire,train,1,conhecida,True,,1,0.66437,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (32)_jpg.rf.23z4Wez87bxSTUDgBJud.jpg,wildfire,train,1,conhecida,True,,1,0.47841948,Queima bacteriana,Canela-preta
+train/wildfire/yehuobing (37)_jpg.rf.hs8P8dpTWLbYx6KjUl9w.jpg,wildfire,train,1,conhecida,True,,8,0.6767508,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (38)_jpg.rf.hEcNmqzLO85LyGgykpDI.jpg,wildfire,train,1,conhecida,True,,1,0.90495193,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (40)_jpg.rf.O17uvse9YDp0Z0zxL2ob.jpg,wildfire,train,1,conhecida,True,,1,0.94882584,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (42)_jpg.rf.1Fk7ZWgHNsTAeC9i6g78.jpg,wildfire,train,1,conhecida,True,,8,0.5986883,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (43)_jpg.rf.U8kUmjpLAu2EgzjCSKGJ.jpg,wildfire,train,1,conhecida,True,,8,0.66846216,Mosaico-do-pepino,Mosaico-do-fumo
+train/wildfire/yehuobing (44)_jpg.rf.0C9kuCAyorFzOpYiyTSW.jpg,wildfire,train,1,conhecida,True,,9,0.62019473,Faixa-das-nervuras,Queima bacteriana
+train/wildfire/yehuobing (45)_jpg.rf.cO2zt8ABMc9KeLWlOWVB.jpg,wildfire,train,1,conhecida,True,,1,0.97243655,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (46)_jpg.rf.QvRxWkX3B3eIAsnWzV6E.jpg,wildfire,train,1,conhecida,True,,1,0.6861185,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (47)_jpg.rf.mpFJ2yHI1K2tBO7AH9XW.jpg,wildfire,train,1,conhecida,True,,1,0.5195417,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (48)_jpg.rf.dlXmN77EtIoKAH7nPkWb.jpg,wildfire,train,1,conhecida,True,,1,0.8652714,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (49)_jpg.rf.dk2SBkqHwFWHvzcAdp9X.jpg,wildfire,train,1,conhecida,True,,8,0.49493963,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (50)_JPG.rf.aoBQUxQuZM7GCYPhzDjD.JPG,wildfire,train,1,conhecida,True,,8,0.40062323,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (51)_jpg.rf.y9ejQvU02XZaD4LHlSq8.jpg,wildfire,train,1,conhecida,True,,1,0.9225386,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (53)_jpg.rf.GuCwCz6iC8d6j6yMDDrE.jpg,wildfire,train,1,conhecida,True,,1,0.44634166,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (54)_jpg.rf.6JUMD6EmlVrk3rMaECY2.jpg,wildfire,train,1,conhecida,True,,1,0.9704239,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (55)_jpg.rf.kKfS81JjzAlWDa4SFeDU.jpg,wildfire,train,1,conhecida,True,,1,0.46843037,Queima bacteriana,Mosaico-do-fumo
+train/wildfire/yehuobing (56)_jpg.rf.lWK6p7HhlZBAboKYsNUL.jpg,wildfire,train,1,conhecida,True,,16,0.3751815,Saudável,Queima bacteriana
+train/wildfire/yehuobing (57)_jpg.rf.L2NiOMhoSZlJoFw2ENNb.jpg,wildfire,train,1,conhecida,True,,1,0.5888313,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (6)_jpg.rf.p5pWSl4hBr2wjcsmYXqr.jpg,wildfire,train,1,conhecida,True,,1,0.99064034,Queima bacteriana,Mancha-marrom
+train/wildfire/yehuobing (62)_jpg.rf.xHiVIhNX3cvaKzkelemQ.jpg,wildfire,train,1,conhecida,True,,6,0.6395137,Canela-preta,Mosaico-do-pepino
+train/wildfire/yehuobing (64)_jpg.rf.BSvueDdGMZIwfGwA26lk.jpg,wildfire,train,1,conhecida,True,,6,0.4607479,Canela-preta,Queima bacteriana
+train/wildfire/yehuobing (65)_jpg.rf.d1j8JqWyv14cnM6FrTuR.jpg,wildfire,train,1,conhecida,True,,1,0.78231776,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (66)_jpg.rf.aWqOgecjy0k80nGVWZc4.jpg,wildfire,train,1,conhecida,True,,1,0.47050303,Queima bacteriana,Mosaico-do-fumo
+train/wildfire/yehuobing (67)_jpg.rf.Aym5YE2nhrQ34l7eQ9Hv.jpg,wildfire,train,1,conhecida,True,,8,0.5769813,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (68)_jpg.rf.37ebfjvWywBojL29Mynh.jpg,wildfire,train,1,conhecida,True,,1,0.5827928,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (69)_jpg.rf.ktVQKQZHKuBKdBYiDk4r.jpg,wildfire,train,1,conhecida,True,,1,0.79880154,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (73)_jpg.rf.vwKQXa2sPX8wYrMVn2U8.jpg,wildfire,train,1,conhecida,True,,8,0.59948,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (74)_jpg.rf.oBNL7Al5i6jd5GcTSdVV.jpg,wildfire,train,1,conhecida,True,,1,0.5373521,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (75)_jpg.rf.qMYLcGKjtCgXkpGpRMC4.jpg,wildfire,train,1,conhecida,True,,1,0.36071056,Queima bacteriana,Mancha-marrom
+train/wildfire/yehuobing (76)_jpg.rf.wsPkDGa0jE6YJsf7EQYq.jpg,wildfire,train,1,conhecida,True,,1,0.6643736,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (78)_jpg.rf.GP7V2zT8D3e2yRXGWGR2.jpg,wildfire,train,1,conhecida,True,,8,0.57996005,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (79)_jpg.rf.FHnCzNdIshBcNa90Gcc5.jpg,wildfire,train,1,conhecida,True,,1,0.7460144,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (8)_jpg.rf.qlkHHVTKo6Vfr7SR2g8w.jpg,wildfire,train,1,conhecida,True,,1,0.999279,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (86)_jpg.rf.SFIDLT3OWxfwIXrW2vnF.jpg,wildfire,train,1,conhecida,True,,1,0.68115646,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (87)_jpg.rf.72tEDQ6ufW2cSrc77IrY.jpg,wildfire,train,1,conhecida,True,,1,0.4063809,Queima bacteriana,Faixa-das-nervuras
+train/wildfire/yehuobing (88)_jpg.rf.qcn4EHCM5ZNaz6CWccY9.jpg,wildfire,train,1,conhecida,True,,1,0.4316032,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (89)_jpg.rf.SNcrxOj0fWM25yOJD2LY.jpg,wildfire,train,1,conhecida,True,,1,0.80322325,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (9)_jpg.rf.Vh8yeyUGBZWLH7D3XBiJ.jpg,wildfire,train,1,conhecida,True,,1,0.99171656,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (90)_jpg.rf.8gp0TtVA1EKEoOC39CMj.jpg,wildfire,train,1,conhecida,True,,1,0.58046854,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (91)_jpg.rf.yy47zjwATwfb43CXAfKq.jpg,wildfire,train,1,conhecida,True,,8,0.4777438,Mosaico-do-pepino,Queima bacteriana
+train/wildfire/yehuobing (92)_jpg.rf.0M1RRWV5fMrLij3gulPS.jpg,wildfire,train,1,conhecida,True,,1,0.8559955,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (94)_jpg.rf.LYpyugh4NSL66Hr68TI9.jpg,wildfire,train,1,conhecida,True,,1,0.87317675,Queima bacteriana,Mosaico-do-pepino
+train/wildfire/yehuobing (95)_jpg.rf.5mxwwN7PGjbYEwCuNTzE.jpg,wildfire,train,1,conhecida,True,,6,0.525859,Canela-preta,Faixa-das-nervuras
+train/wildfire/yehuobing (96)_jpg.rf.JkN6sQZ8DVXX19y4oiQP.jpg,wildfire,train,1,conhecida,True,,9,0.33554178,Faixa-das-nervuras,Canela-preta
+train/wildfire/yehuobing (97)_jpg.rf.L18r0uA54fXXadFqMU0x.jpg,wildfire,train,1,conhecida,True,,1,0.8759683,Queima bacteriana,Canela-preta
+train/wildfire/yehuobing (99)_jpg.rf.M7Ux26FpCznpaFrtKem1.jpg,wildfire,train,1,conhecida,True,,1,0.6667377,Queima bacteriana,Mosaico-do-fumo
+valid/bacterialwilt/qingkubing (11)_jpg.rf.mkqCB7klK6yScp0jnP8D.jpg,bacterialwilt,valid,,desconhecida,True,classe sem correspondência no TLA (só análise D10),1,0.64533764,Queima bacteriana,Canela-preta
+valid/bacterialwilt/qingkubing (13)_jpg.rf.q6sIvyvUddFlAlMs9kVe.jpg,bacterialwilt,valid,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.48253292,Canela-preta,Mosaico-do-fumo
+valid/bacterialwilt/qingkubing (16)_jpg.rf.4Pi143xCwqEslEvcYpoJ.jpg,bacterialwilt,valid,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.78119904,Canela-preta,Saudável
+valid/bacterialwilt/qingkubing (24)_jpg.rf.wq4b60JLDSoG8IMMSmD6.jpg,bacterialwilt,valid,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.61458486,Canela-preta,Mosaico-do-fumo
+valid/bacterialwilt/qingkubing (7)_jpg.rf.JV0Dx2osVk3j3qq9rRd3.jpg,bacterialwilt,valid,,desconhecida,True,classe sem correspondência no TLA (só análise D10),6,0.50655,Canela-preta,Mosaico-do-fumo
+valid/blackshank/heijingbing (13)_jpg.rf.wL8h0bx9hauvqTaICRWE.jpg,blackshank,valid,6,conhecida,True,,6,0.80243844,Canela-preta,Mancha-marrom
+valid/blackshank/heijingbing (21)_jpg.rf.WU2wce9QA9T3BRN7iANW.jpg,blackshank,valid,6,conhecida,True,,6,0.7879128,Canela-preta,Mosaico-do-fumo
+valid/blackshank/heijingbing (25)_jpg.rf.Seb2ptKhm2QViI04XJ3L.jpg,blackshank,valid,6,conhecida,True,,6,0.87271404,Canela-preta,Faixa-das-nervuras
+valid/blackshank/heijingbing (29)_jpg.rf.K2KsH4t3sfcWjfxzs32p.jpg,blackshank,valid,6,conhecida,True,,6,0.97478217,Canela-preta,Faixa-das-nervuras
+valid/blackshank/heijingbing (32)_jpg.rf.Ptd87AuxR8UZHBD7KGQa.jpg,blackshank,valid,6,conhecida,True,,6,0.73250234,Canela-preta,Saudável
+valid/blackshank/heijingbing (34)_jpg.rf.LpG95zgGPelQF0wKglWn.jpg,blackshank,valid,6,conhecida,True,,6,0.8519637,Canela-preta,Faixa-das-nervuras
+valid/blackshank/heijingbing (9)_jpg.rf.CFuNj6mYAiLwFNY9evMm.jpg,blackshank,valid,6,conhecida,True,,6,0.99988496,Canela-preta,Mosaico-do-pepino
+valid/CMV/haungguahuayebing (107)_jpg.rf.FSriDGaWVlxAqQUFYumF.jpg,CMV,valid,8,conhecida,True,,8,0.99736995,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (108)_jpg.rf.sZEgUzb46aqktKT4ltjx.jpg,CMV,valid,8,conhecida,True,,8,0.667098,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (111)_jpg.rf.13J0PYdMDtodciMtPIYY.jpg,CMV,valid,8,conhecida,True,,8,0.73378396,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (112)_jpg.rf.HhGUeJ0jSgqsnRGJXt0a.jpg,CMV,valid,8,conhecida,True,,8,0.9848674,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (116)_jpg.rf.o9Wb8EncLLPzWkLoqO3Y.jpg,CMV,valid,8,conhecida,True,,8,0.9944876,Mosaico-do-pepino,Mancha-marrom
+valid/CMV/haungguahuayebing (118)_jpg.rf.E7z7zHxDDNgd7AWVkkMl.jpg,CMV,valid,8,conhecida,True,,8,0.99475545,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (122)_jpg.rf.njgdSup4eoqTevx1dPih.jpg,CMV,valid,8,conhecida,True,,8,0.95089436,Mosaico-do-pepino,Queima bacteriana
+valid/CMV/haungguahuayebing (126)_jpg.rf.JbH7ij9EqE3wZYu58Y0v.jpg,CMV,valid,8,conhecida,True,,8,0.9870454,Mosaico-do-pepino,Canela-preta
+valid/CMV/haungguahuayebing (128)_jpg.rf.vc6HZ6Qb2k6wDqrarm9u.jpg,CMV,valid,8,conhecida,True,,8,0.85970706,Mosaico-do-pepino,Canela-preta
+valid/CMV/haungguahuayebing (133)_jpg.rf.O1ATCESz8TvmtD7tA1fH.jpg,CMV,valid,8,conhecida,True,,8,0.71494377,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (134)_jpg.rf.p4HyGt7KNJTR6j1Sms3m.jpg,CMV,valid,8,conhecida,True,,7,0.5246047,Mosaico-do-fumo,Mosaico-do-pepino
+valid/CMV/haungguahuayebing (142)_jpg.rf.NNUUQLBUmyTgduVMO1Gt.jpg,CMV,valid,8,conhecida,True,,8,0.58849573,Mosaico-do-pepino,Canela-preta
+valid/CMV/haungguahuayebing (144)_jpg.rf.s31z7g5HFzplSTmCZqLm.jpg,CMV,valid,8,conhecida,True,,8,0.903695,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (145)_jpg.rf.HYz8UfZMLenE4V9esPtO.jpg,CMV,valid,8,conhecida,True,,8,0.5848342,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (147)_jpg.rf.O780YHXpxLgSPJb2TlbH.jpg,CMV,valid,8,conhecida,True,,8,0.6689316,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (159)_jpg.rf.KqtzD4b9hXiALic8tIh2.jpg,CMV,valid,8,conhecida,True,,8,0.96666366,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (161)_jpg.rf.b2xMKQlCvwoUYjpZTLaH.jpg,CMV,valid,8,conhecida,True,,8,0.9777485,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (162)_jpg.rf.h2F2MJ3srQPjAki8LNnX.jpg,CMV,valid,8,conhecida,True,,8,0.9941355,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (163)_jpg.rf.FLjxKi056PQvt89esGqG.jpg,CMV,valid,8,conhecida,True,,8,0.9688686,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (168)_jpg.rf.7Yr757hXn6OrD2I9E4Fb.jpg,CMV,valid,8,conhecida,True,,8,0.98773366,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (182)_jpg.rf.muadtycUC6GcfZhBvQYM.jpg,CMV,valid,8,conhecida,True,,8,0.3825401,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (184)_jpg.rf.ojRFRO0lJ5wdD3uH3Snp.jpg,CMV,valid,8,conhecida,True,,8,0.8874094,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (186)_jpg.rf.Fxds3eeDmTBbieXfMGHy.jpg,CMV,valid,8,conhecida,True,,7,0.4591039,Mosaico-do-fumo,Mosaico-do-pepino
+valid/CMV/haungguahuayebing (191)_jpg.rf.A6WmMx6r9rodTFTeivoL.jpg,CMV,valid,8,conhecida,True,,8,0.9971821,Mosaico-do-pepino,Queima bacteriana
+valid/CMV/haungguahuayebing (192)_jpg.rf.2vEqjLYsSLX1o61aYOum.jpg,CMV,valid,8,conhecida,True,,8,0.8054988,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (194)_jpg.rf.MvLteYHjWvxbN9m2saSM.jpg,CMV,valid,8,conhecida,True,,8,0.99920464,Mosaico-do-pepino,Mancha-marrom
+valid/CMV/haungguahuayebing (20)_JPG.rf.HRZn7LGLmVizjOHlpxcc.JPG,CMV,valid,8,conhecida,True,,8,0.7039851,Mosaico-do-pepino,Faixa-das-nervuras
+valid/CMV/haungguahuayebing (203)_jpg.rf.jWrpYiYN8uL1I2wl6MK0.jpg,CMV,valid,8,conhecida,True,,8,0.9869297,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (205)_jpg.rf.v2r7ymHBRh7hpapgUn5w.jpg,CMV,valid,8,conhecida,True,,8,0.9987404,Mosaico-do-pepino,Queima bacteriana
+valid/CMV/haungguahuayebing (208)_jpg.rf.IlSmQgNnPUzbvvPjE41B.jpg,CMV,valid,8,conhecida,True,,8,0.97550595,Mosaico-do-pepino,Canela-preta
+valid/CMV/haungguahuayebing (216)_jpg.rf.6Nnk8MQOcbaft8hISU63.jpg,CMV,valid,8,conhecida,True,,8,0.7373134,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (23)_JPG.rf.7QBFMWzM6p102e7Fz67M.JPG,CMV,valid,8,conhecida,True,,8,0.7882117,Mosaico-do-pepino,Faixa-das-nervuras
+valid/CMV/haungguahuayebing (232)_jpg.rf.jGhL3gbHm873f34JbQ6Y.jpg,CMV,valid,8,conhecida,True,,1,0.40869793,Queima bacteriana,Faixa-das-nervuras
+valid/CMV/haungguahuayebing (245)_jpg.rf.taOESBKb5j7vY0yLg855.jpg,CMV,valid,8,conhecida,True,,1,0.38733682,Queima bacteriana,Mosaico-do-pepino
+valid/CMV/haungguahuayebing (248)_jpg.rf.ifCxxSGdoGMF3tfjNU1y.jpg,CMV,valid,8,conhecida,True,,8,0.8118517,Mosaico-do-pepino,Faixa-das-nervuras
+valid/CMV/haungguahuayebing (26)_JPG.rf.Frz6KFac7EDOp8AcFxI7.JPG,CMV,valid,8,conhecida,True,,7,0.5556692,Mosaico-do-fumo,Queima bacteriana
+valid/CMV/haungguahuayebing (27)_JPG.rf.AGEwbBz8miMpOrkrKGsj.JPG,CMV,valid,8,conhecida,True,,8,0.9743118,Mosaico-do-pepino,Queima bacteriana
+valid/CMV/haungguahuayebing (48)_jpg.rf.f2UdNpSa4WrutLbMdYDg.jpg,CMV,valid,8,conhecida,True,,8,0.9643648,Mosaico-do-pepino,Faixa-das-nervuras
+valid/CMV/haungguahuayebing (49)_jpg.rf.MLAAFb1StMCpj385CZi8.jpg,CMV,valid,8,conhecida,True,,8,0.46313986,Mosaico-do-pepino,Mosaico-do-fumo
+valid/CMV/haungguahuayebing (52)_jpg.rf.NWku0lRQVbCfArOUVKFh.jpg,CMV,valid,8,conhecida,True,,7,0.5481621,Mosaico-do-fumo,Faixa-das-nervuras
+valid/CMV/haungguahuayebing (56)_jpg.rf.xgi10Q8STexjsQMvGluk.jpg,CMV,valid,8,conhecida,True,,9,0.783451,Faixa-das-nervuras,Mosaico-do-pepino
+valid/CMV/haungguahuayebing (62)_jpg.rf.ohQnPTYbtVso27lwc4py.jpg,CMV,valid,8,conhecida,True,,9,0.39079005,Faixa-das-nervuras,Mosaico-do-pepino
+valid/CMV/yehuobing (83)_jpg.rf.3ogLopbMoGBQ68sV7RXG.jpg,CMV,valid,8,conhecida,True,,8,0.5581936,Mosaico-do-pepino,Mosaico-do-fumo
+valid/Healthy/090402-tobacco-vmed-6a_webp.rf.j5IZYmwUdvTjfRbksMwp.webp,Healthy,valid,16,conhecida,True,,8,0.33039838,Mosaico-do-pepino,Queima bacteriana
+valid/Healthy/healthy-3-_jpg.rf.NKiCoHjLpoPFojVkrAOR.jpg,Healthy,valid,16,conhecida,True,,9,0.3699989,Faixa-das-nervuras,Mosaico-do-pepino
+valid/PVY/malingshuYbingdubing (1)_jpg.rf.EkAWNTPHp2rVKj1bJham.jpg,PVY,valid,9,conhecida,True,,9,0.9518625,Faixa-das-nervuras,Queima bacteriana
+valid/PVY/malingshuYbingdubing (10)_jpg.rf.GokBJNeA0k6QsaopqdQt.jpg,PVY,valid,9,conhecida,True,,12,0.28385884,Escaldadura,Mancha-marrom
+valid/PVY/malingshuYbingdubing (12)_jpg.rf.H5aAXhLiBjitK1fgItPZ.jpg,PVY,valid,9,conhecida,True,,9,0.7849674,Faixa-das-nervuras,Mosaico-do-pepino
+valid/PVY/malingshuYbingdubing (18)_jpg.rf.ubToUws535DNoZ2bTIeL.jpg,PVY,valid,9,conhecida,True,,9,0.95031273,Faixa-das-nervuras,Queima bacteriana
+valid/PVY/malingshuYbingdubing (21)_jpg.rf.VlcN8ByUYrU2eyIc6mJq.jpg,PVY,valid,9,conhecida,True,,9,0.9397661,Faixa-das-nervuras,Mosaico-do-pepino
+valid/PVY/malingshuYbingdubing (33)_jpg.rf.2xTDmgW1Pj8mIQFZtNvQ.jpg,PVY,valid,9,conhecida,True,,9,0.51083,Faixa-das-nervuras,Saudável
+valid/PVY/malingshuYbingdubing (37)_jpg.rf.PNES3czh3hMzjT0SleRg.jpg,PVY,valid,9,conhecida,True,,9,0.8437004,Faixa-das-nervuras,Mosaico-do-pepino
+valid/PVY/malingshuYbingdubing (39)_jpg.rf.n7117BOxZKoLdKeiIINM.jpg,PVY,valid,9,conhecida,True,,9,0.5084635,Faixa-das-nervuras,Canela-preta
+valid/PVY/malingshuYbingdubing (47)_jpg.rf.TvzAh9dU3XVZDlzVjPpd.jpg,PVY,valid,9,conhecida,True,,9,0.71213955,Faixa-das-nervuras,Canela-preta
+valid/Tagetspot/OIP_jpg.rf.s3sPrfttBfccn0LfjDmB.jpg,Tagetspot,valid,5,conhecida,True,,1,0.7122992,Queima bacteriana,Antracnose
+valid/Tagetspot/tabac244_jpg.rf.imqA7IdOUtABFmFxsj3X.jpg,Tagetspot,valid,5,conhecida,True,,1,0.5942742,Queima bacteriana,Canela-preta
+valid/TMV/putonghuayebing (14)_jpg.rf.OnpKRs6EQmcg2rvPVe8k.jpg,TMV,valid,7,conhecida,True,,7,0.97584116,Mosaico-do-fumo,Faixa-das-nervuras
+valid/TMV/putonghuayebing (17)_jpg.rf.CLUODB58lnRTrlBN9qJu.jpg,TMV,valid,7,conhecida,True,,7,0.5405553,Mosaico-do-fumo,Canela-preta
+valid/TMV/putonghuayebing (3)_jpg.rf.rBCgEZ70mtZoObSW5CWf.jpg,TMV,valid,7,conhecida,True,,7,0.39899954,Mosaico-do-fumo,Faixa-das-nervuras
+valid/TMV/putonghuayebing (8)_jpg.rf.J1TbQipKe7keK7qtDi3S.jpg,TMV,valid,7,conhecida,True,,7,0.92362434,Mosaico-do-fumo,Mosaico-do-pepino
+valid/wildfire/yehuobing (100)_jpg.rf.WmzTtDy2Prcv21hpg61L.jpg,wildfire,valid,1,conhecida,True,,1,0.8076736,Queima bacteriana,Mancha-marrom
+valid/wildfire/yehuobing (102)_jpg.rf.5luhLJVDZqdGqE0VMMpA.jpg,wildfire,valid,1,conhecida,True,,1,0.9293276,Queima bacteriana,Canela-preta
+valid/wildfire/yehuobing (18)_jpg.rf.u5timhmobBL0DTECg5an.jpg,wildfire,valid,1,conhecida,True,,1,0.5075324,Queima bacteriana,Mosaico-do-pepino
+valid/wildfire/yehuobing (2)_jpg.rf.qmFP8upsNZCFu3MAMwqr.jpg,wildfire,valid,1,conhecida,True,,1,0.39517468,Queima bacteriana,Mosaico-do-pepino
+valid/wildfire/yehuobing (24)_jpg.rf.XHV2O6csLafgsRKJ60YQ.jpg,wildfire,valid,1,conhecida,True,,8,0.92052686,Mosaico-do-pepino,Queima bacteriana
+valid/wildfire/yehuobing (35)_jpg.rf.oGtkFJeEpak0k1yfHNUb.jpg,wildfire,valid,1,conhecida,True,,8,0.4893734,Mosaico-do-pepino,Queima bacteriana
+valid/wildfire/yehuobing (36)_jpg.rf.cMIfYQE1yxZ2OPd6fb7A.jpg,wildfire,valid,1,conhecida,True,,8,0.91167164,Mosaico-do-pepino,Queima bacteriana
+valid/wildfire/yehuobing (39)_jpg.rf.zMxPBtRbobDeejYMPLTi.jpg,wildfire,valid,1,conhecida,True,,8,0.6204852,Mosaico-do-pepino,Queima bacteriana
+valid/wildfire/yehuobing (4)_jpg.rf.czNMImydYHmjep3op3cy.jpg,wildfire,valid,1,conhecida,True,,1,0.95635986,Queima bacteriana,Mosaico-do-pepino
+valid/wildfire/yehuobing (5)_jpg.rf.mGT8YdaXoJQBEwbi0t8E.jpg,wildfire,valid,1,conhecida,True,,8,0.93713224,Mosaico-do-pepino,Queima bacteriana
+valid/wildfire/yehuobing (52)_jpg.rf.k3wDgYLhObkLGrkm70sI.jpg,wildfire,valid,1,conhecida,True,,1,0.40344977,Queima bacteriana,Faixa-das-nervuras
+valid/wildfire/yehuobing (58)_jpg.rf.91NAHgkSpoGYOGHsbGkz.jpg,wildfire,valid,1,conhecida,True,,8,0.5359672,Mosaico-do-pepino,Queima bacteriana
+valid/wildfire/yehuobing (60)_jpg.rf.lEOwqvfNdxSlWHN4S8G9.jpg,wildfire,valid,1,conhecida,True,,1,0.6929822,Queima bacteriana,Escaldadura
+valid/wildfire/yehuobing (61)_jpg.rf.KSLZGAyFgycdu7Egzutv.jpg,wildfire,valid,1,conhecida,True,,1,0.9958922,Queima bacteriana,Nematoides-das-galhas
+valid/wildfire/yehuobing (63)_jpg.rf.16BTeqGF77MqCCohQjDx.jpg,wildfire,valid,1,conhecida,True,,1,0.6557107,Queima bacteriana,Nematoides-das-galhas
+valid/wildfire/yehuobing (7)_jpg.rf.RETbZr4t3437tYDyomm2.jpg,wildfire,valid,1,conhecida,True,,8,0.7296232,Mosaico-do-pepino,Queima bacteriana
+valid/wildfire/yehuobing (70)_jpg.rf.P1lz3rLpGfJKHbR2p9hR.jpg,wildfire,valid,1,conhecida,True,,1,0.6237886,Queima bacteriana,Mosaico-do-pepino
+valid/wildfire/yehuobing (71)_jpg.rf.uk4mRCiExKjcYwYFEXqo.jpg,wildfire,valid,1,conhecida,True,,7,0.46620908,Mosaico-do-fumo,Queima bacteriana
+valid/wildfire/yehuobing (80)_jpg.rf.WUMR1pO7hEP1nV4t3Rhj.jpg,wildfire,valid,1,conhecida,True,,1,0.72351897,Queima bacteriana,Ozoniose
+valid/wildfire/yehuobing (81)_jpg.rf.A32mYnnKvgMpoA4V86Ot.jpg,wildfire,valid,1,conhecida,True,,1,0.9560607,Queima bacteriana,Ozoniose
+valid/wildfire/yehuobing (93)_jpg.rf.ZQ2Q9TjoCReiwR0HSfoD.jpg,wildfire,valid,1,conhecida,True,,6,0.77833736,Canela-preta,Mosaico-do-pepino
+valid/wildfire/yehuobing (98)_jpg.rf.uL05iVwP6U8wSvPVlnJr.jpg,wildfire,valid,1,conhecida,True,,1,0.73907095,Queima bacteriana,Canela-preta

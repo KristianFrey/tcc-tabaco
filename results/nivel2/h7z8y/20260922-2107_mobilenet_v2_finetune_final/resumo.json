@@ -1,0 +1,12 @@
+{
+  "dataset": "h7z8y",
+  "experimento": "20260922-2107_mobilenet_v2_finetune_final",
+  "imagens_conhecidas": 411,
+  "classes_presentes": 7,
+  "acuracia": 0.1314,
+  "acuracia_balanceada": 0.1754,
+  "doente_classificada_saudavel": 62,
+  "confianca_media_conhecidas": 0.5604,
+  "imagens_desconhecidas": 23,
+  "confianca_media_desconhecidas": 0.602
+}

@@ -31,7 +31,7 @@ def main() -> None:
 
     if args.imagem:
         caminho = TLA_RAW_DIR / args.imagem
-    else:  # por padrão, uma imagem da mancha-parda (pasta 2), lesão bem visível
+    else:  # por padrão, uma imagem da mancha-marrom (pasta 2), lesão bem visível
         opcoes = sorted(f for f in (TLA_RAW_DIR / "2").iterdir() if f.suffix.lower() in IMG_EXTS)
         caminho = random.Random(SEED).choice(opcoes)
 

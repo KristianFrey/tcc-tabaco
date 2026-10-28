@@ -1,0 +1,14 @@
+arquivo,classe,split,grupo
+test/CMV/haungguahuayebing (246)_jpg.rf.IDayf03ygIn82iCbRHLi.jpg,CMV,test,20
+train/CMV/haungguahuayebing (32)_JPG.rf.xy8tpR6BMVMifIHh65kl.JPG,CMV,train,20
+train/blackshank/heijingbing (15)_jpg.rf.oKjuGJjVjcROOkClz4rq.jpg,blackshank,train,69
+valid/blackshank/heijingbing (14)_jpg.rf.LwfdfD0WrH1g4HtmRVMU.jpg,blackshank,valid,69
+train/CMV/haungguahuayebing (30)_JPG.rf.X1IMI4ytIapvtplY5Fzu.JPG,CMV,train,191
+train/CMV/haungguahuayebing (244)_jpg.rf.DTmvkQJZGRs7SyaRxzAL.jpg,CMV,train,191
+train/Healthy/healthy-1-_jpg.rf.Yu2scntmrAGAqVkXcxYx.jpg,Healthy,train,222
+train/Healthy/healthy (1)_jpg.rf.N9yVWf4frA8H27JZHxiA.jpg,Healthy,train,222
+train/Healthy/healthy (4)_jpg.rf.ONpDVFuoIimnp6mSNJmD.jpg,Healthy,train,224
+train/Healthy/healthy (2)_jpg.rf.93WecGNu6bdGjxyKbsHM.jpg,Healthy,train,224
+valid/Healthy/healthy-2-_jpg.rf.rE0eguMHFPq8z2M10i7u.jpg,Healthy,valid,224
+train/wildfire/yehuobing (50)_JPG.rf.aoBQUxQuZM7GCYPhzDjD.JPG,wildfire,train,309
+train/wildfire/yehuobing (82)_jpg.rf.8ZqVbGXWfkh9ZiuoibmM.jpg,wildfire,train,309

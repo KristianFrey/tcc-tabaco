@@ -1,0 +1,24 @@
+{
+  "fonte": "externo_unificado (v4hx9+h7z8y deduplicado)",
+  "experimento": "20260922-2107_mobilenet_v2_finetune_final",
+  "grade": 2,
+  "sobreposicao": 0.3,
+  "n_blocos_por_imagem": 4,
+  "n_imagens": 460,
+  "classes_presentes": 7,
+  "sem_blocos": {
+    "acuracia": 0.2087,
+    "acuracia_balanceada": 0.2125,
+    "doente_classificada_saudavel": 24
+  },
+  "media": {
+    "acuracia": 0.1957,
+    "acuracia_balanceada": 0.1769,
+    "doente_classificada_saudavel": 32
+  },
+  "confiante": {
+    "acuracia": 0.187,
+    "acuracia_balanceada": 0.1675,
+    "doente_classificada_saudavel": 35
+  }
+}

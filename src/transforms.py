@@ -8,17 +8,32 @@ Decisões:
 - Augmentation só no treino: espelhamento, rotação leve, zoom leve, brilho e contraste.
   Matiz (hue) e saturação NÃO são alterados, porque a cor faz parte do sintoma
   (amarelecimento, manchas marrons, mosaico).
+
+D10 — augmentation "estilo campo" (campo=True, só no treino): aproxima as fotos do TLA
+das fotos de lavoura, para que o estilo da foto deixe de indicar a classe (no D9c, só
+as classes da fonte externa tinham fotos com cara de campo). Zoom mais amplo, brilho e
+contraste mais fortes, desfoque e compressão JPEG. Matiz e saturação continuam intactos.
 """
 from torchvision import transforms
+from torchvision.transforms import v2
 
 TAMANHO = (224, 336)  # (altura, largura)
 MEDIA_IMAGENET = [0.485, 0.456, 0.406]
 DESVIO_IMAGENET = [0.229, 0.224, 0.225]
 
 
-def transformacoes(treino: bool, normalizar: bool = True) -> transforms.Compose:
+def transformacoes(treino: bool, normalizar: bool = True, campo: bool = False) -> transforms.Compose:
     etapas = [transforms.Resize(TAMANHO)]
-    if treino:
+    if treino and campo:
+        etapas += [
+            transforms.RandomHorizontalFlip(),
+            transforms.RandomVerticalFlip(),
+            transforms.RandomAffine(degrees=15, scale=(0.7, 1.1)),
+            transforms.ColorJitter(brightness=0.35, contrast=0.35),
+            transforms.RandomApply([transforms.GaussianBlur(5, sigma=(0.1, 1.5))], p=0.3),
+            transforms.RandomApply([v2.JPEG(quality=(30, 90))], p=0.5),
+        ]
+    elif treino:
         etapas += [
             transforms.RandomHorizontalFlip(),
             transforms.RandomVerticalFlip(),

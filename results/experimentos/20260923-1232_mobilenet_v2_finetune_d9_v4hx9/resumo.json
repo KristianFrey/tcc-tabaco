@@ -1,0 +1,21 @@
+{
+  "id": "20260923-1232_mobilenet_v2_finetune_d9_v4hx9",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "minutos": 255.4,
+  "acuracia_media": 0.7845,
+  "acuracia_dp": 0.0211,
+  "acuracia_balanceada_media": 0.7236,
+  "acuracia_balanceada_dp": 0.0241,
+  "precisao_macro_media": 0.7501,
+  "precisao_macro_dp": 0.0525,
+  "recall_macro_media": 0.7236,
+  "recall_macro_dp": 0.0241,
+  "f1_macro_media": 0.7187,
+  "f1_macro_dp": 0.0323
+}

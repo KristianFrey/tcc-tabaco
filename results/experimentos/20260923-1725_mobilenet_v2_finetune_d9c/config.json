@@ -1,0 +1,20 @@
+{
+  "arquitetura": "mobilenet_v2",
+  "modo_split": "kfold",
+  "folds": null,
+  "epocas_cong": 30,
+  "epocas_ft": 20,
+  "lr_cong": 0.001,
+  "lr_ft": 0.0001,
+  "lote": 16,
+  "paciencia": 5,
+  "sem_pesos": false,
+  "salvar_modelo": true,
+  "tag": "d9c",
+  "extra": null,
+  "extra_unificado": true,
+  "seed": 42,
+  "id": "20260923-1725_mobilenet_v2_finetune_d9c",
+  "torch": "2.14.0+cpu",
+  "extra_treino": "externo_unificado"
+}

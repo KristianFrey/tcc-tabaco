@@ -1,0 +1,14 @@
+{
+  "experimento": "20260922-2107_mobilenet_v2_finetune_final",
+  "fonte": "externo_unificado (v4hx9+h7z8y deduplicado)",
+  "n_imagens": 460,
+  "classes_presentes": 7,
+  "acuracia": 0.2087,
+  "acuracia_balanceada": 0.2125,
+  "viroses_como_virose": 0.7869,
+  "n_viroses": 305,
+  "doentes_como_doentes": 0.9463,
+  "n_doentes": 447,
+  "recall_saudavel": 0.3077,
+  "n_saudavel": 13
+}

@@ -1,0 +1,9 @@
+classe,test,train,valid,total
+CMV,22,135,43,200
+Healthy,2,11,3,16
+PVY,5,32,9,46
+TMV,3,9,4,16
+Tagetspot,0,2,2,4
+bacterialwilt,0,18,5,23
+blackshank,6,21,8,35
+wildfire,10,69,22,101

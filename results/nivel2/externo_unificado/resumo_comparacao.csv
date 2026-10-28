@@ -1,0 +1,3 @@
+modelo,experimento,acuracia,viroses_como_virose,n_viroses,doentes_como_doentes,n_doentes,recall_saudavel,n_saudavel
+atual,20260922-2107_mobilenet_v2_finetune_final,0.2348,0.7974,153,0.9464,224,0.3333,6
+d9c,20260923-1725_mobilenet_v2_finetune_d9c,0.713,0.8562,153,0.9866,224,0.8333,6

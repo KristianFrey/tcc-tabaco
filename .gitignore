@@ -1,13 +1,55 @@
-# Dados e artefatos pesados (não versionar)
-data/*
-!data/.gitkeep
-results/**/*.pt
-results/**/*.h5
-results/**/*.keras
-
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
+env/
 .ipynb_checkpoints/
+.ruff_cache/
+
+# Dados e modelos
+data/*
+!data/README.md
+*.h5
+*.keras
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.pkl
+
+# Logs de treino
+logs/
+runs/
+wandb/
+mlruns/
+lightning_logs/
+
+# Segredos
+.env
+.env.*
+!.env.example
+kaggle.json
+credentials*.json
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.claude/
+
+# Anotações de trabalho e artigos de referência (ficam só no computador)
+docs/
+
+# Resultados que ficam fora do repositório
+results/gradcam/*.png
+results/gradcam_campo/
+results/campo/
+results/nivel3_previsoes*.csv
+figures/gradcam_campo.png
+
+# Plano da organização
+PLANO_ORGANIZACAO.md

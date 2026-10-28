@@ -87,7 +87,15 @@ def main() -> None:
             por_classe.setdefault("classe", d["classe"])
             por_classe.setdefault("nome", d["nome"])
             por_classe.setdefault("suporte", d["suporte"])
-            por_classe[f"{e['arquitetura']} ({e['modo']})"] = d["f1"].round(3)
+            # Inclui o id do experimento na chave: "arquitetura (modo)" sozinho colide
+            # quando dois experimentos compartilham arquitetura+modo (ex. vários
+            # "mobilenet_v2 (finetune)" com tags D9/D9c diferentes), e a atribuição a
+            # seguir sobrescreveria uma coluna silenciosamente, criando F1 errado na tabela.
+            chave = f"{e['id']} — {e['arquitetura']} ({e['modo']})"
+            if chave in por_classe:
+                sys.exit(f"Chave repetida em d4_por_classe: '{chave}' já foi preenchida por "
+                          f"outro experimento. Corrija os ids em {planilha} antes de continuar.")
+            por_classe[chave] = d["f1"].round(3)
 
     saida = RESULTS_DIR / "tabelas"
     saida.mkdir(exist_ok=True)
