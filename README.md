@@ -44,11 +44,9 @@ A acurácia cai de 0,869 no TLA para 0,209 nessas fotos, que foram tiradas em ou
 
 Também treinei um segundo modelo, o D9c (`20260923-1725_mobilenet_v2_finetune_d9c`), com o TLA e a metade "treino" dessas fotos. Na outra metade (230 fotos), a acurácia passa de 0,235 com o modelo final para 0,713 com o D9c (`results/nivel2/externo_unificado/resumo_comparacao.csv`). No TLA, o D9c fica com acurácia 0,822 ± 0,043 e F1 macro 0,763 ± 0,063 (`results/experimentos/20260923-1725_mobilenet_v2_finetune_d9c/resumo.json`).
 
-<!-- preencher: qual dos dois modelos o sistema vai usar, depois da decisão com a orientadora -->
-
 ### Nível 3: fotos de lavoura
 
-<!-- preencher: resultado do Nível 3, depois da classificação das fotos pelo especialista -->
+A avaliação nas fotos de lavoura ainda não terminou: falta a classificação das fotos por um especialista, que vai servir de gabarito.
 
 ## Estrutura de pastas
 
@@ -118,7 +116,7 @@ python scripts/prever_pasta.py --pasta caminho/das/fotos --experimento 20260922-
 
 A previsão é a média dos 5 modelos do experimento (um por partição), aplicada à foto original e às versões espelhadas. A resposta segue a regra de `src/resposta.py`: se a confiança na classe mais provável for de pelo menos 0,7, o sistema mostra a classe; senão, se o grupo de sintoma dessa classe somar pelo menos 0,7, mostra o grupo; senão, informa que não conseguiu identificar e lista as 3 classes mais prováveis.
 
-Os pesos treinados não estão no repositório. Para usá-los sem treinar de novo, escreva para o autor. Os arquivos `modelo_fold0.pt` a `modelo_fold4.pt` vão em `results/experimentos/<id do experimento>/`.
+Os pesos treinados não estão no repositório. Para usá-los sem treinar de novo, entre em contato com o autor. Os arquivos `modelo_fold0.pt` a `modelo_fold4.pt` vão em `results/experimentos/<id do experimento>/`.
 
 ### Scripts
 
@@ -155,7 +153,7 @@ As tabelas `results/tabelas/d9_*.csv` foram montadas à parte e não têm script
 
 ## Dataset
 
-As imagens não estão no repositório. A origem, as classes e a quantidade de imagens de cada conjunto estão em [`data/README.md`](data/README.md). Para obter as imagens, escreva para kristianfrey11@gmail.com.
+As imagens não estão no repositório. A origem, as classes e a quantidade de imagens de cada conjunto estão em [`data/README.md`](data/README.md). Para obter as imagens, entre em contato com o autor.
 
 ## Licença
 

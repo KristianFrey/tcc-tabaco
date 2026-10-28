@@ -1,6 +1,6 @@
 # Dados
 
-As imagens não estão neste repositório. Para obtê-las, escreva para o autor: kristianfrey11@gmail.com.
+As imagens não estão neste repositório. Para obtê-las, entre em contato com o autor.
 
 Os scripts esperam esta estrutura dentro de `data/` (os caminhos estão em `src/config.py` e `src/externo.py`):
 
