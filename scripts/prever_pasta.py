@@ -6,7 +6,7 @@ em pé girada 90°, recorte central 3:2) e pela transformação de avaliação d
 
 A previsão é a média das probabilidades dos 5 modelos do experimento, também sobre as versões
 espelhadas da foto (horizontal, vertical e as duas); --sem-tta desliga o espelhamento. A
-resposta segue src/resposta.py (classe, grupo de sintoma ou incerto, limiar 0,7); --sem-grupo
+resposta segue src/resposta.py (classe, grupo da Tabela 1 ou incerto, limiar 0,7); --sem-grupo
 usa só classe ou incerto.
 
 Uso:
@@ -73,7 +73,7 @@ def main() -> None:
     ap.add_argument("--limiar", type=float, default=0.7,
                     help="confiança mínima para mostrar a classe (abaixo: grupo ou incerto)")
     ap.add_argument("--sem-tta", action="store_true", help="não usa as versões espelhadas da foto")
-    ap.add_argument("--sem-grupo", action="store_true", help="não usa o nível de grupo de sintoma")
+    ap.add_argument("--sem-grupo", action="store_true", help="não usa o nível de grupo da Tabela 1")
     args = ap.parse_args()
 
     if not args.pasta.is_dir():

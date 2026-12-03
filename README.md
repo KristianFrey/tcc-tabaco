@@ -65,10 +65,10 @@ A numeração é a da versão do texto de 28/10/2026.
 
 | No texto | Arquivo | Script |
 |---|---|---|
-| Figura 12: distribuição das imagens por classe | `figures/tla_distribuicao_classes.png` | `tla_analise_exploratoria.py` |
-| Figura 13: um exemplo de cada classe | `figures/tla_exemplos_classes.png` | `tla_analise_exploratoria.py` |
-| Figura 14: exemplos de aumento de dados | `figures/tla_aumento_dados.png` | `tla_figura_aumento_dados.py` |
-| Figura 15: curvas do treino da MobileNetV2 | `figures/tla_curvas_treino_particao1.png` | `tla_figura_curvas.py` |
+| Figura 12: distribuição das imagens por classe | `figures/tla_distribuicao_classes.png` | — |
+| Figura 13: um exemplo de cada classe | `figures/tla_exemplos_classes.png` | — |
+| Figura 14: exemplos de aumento de dados | `figures/tla_aumento_dados.png` | — |
+| Figura 15: curvas do treino da MobileNetV2 | `figures/tla_curvas_treino_particao1.png` | — |
 | Tabela 5: desempenho das arquiteturas | `results/tabelas/tla_comparacao_arquiteturas.md` | `comparar_arquiteturas.py` |
 | Tabela 6: tamanho e tempo das arquiteturas | `results/tabelas/custo_inferencia.md` | `custo_inferencia.py` |
 | Tabela 7: métricas por classe do modelo final | `results/tabelas/tla_metricas_por_classe.md` | `tla_metricas_por_classe.py` |
@@ -148,7 +148,7 @@ python scripts/externo_comparar_complementar.py
 python scripts/prever_pasta.py --pasta caminho/das/fotos --experimento 20260922-2107_mobilenet_v2_finetune_final --saida previsoes.csv
 ```
 
-A previsão é a média dos 5 modelos do experimento (um por partição), aplicada à foto original e às versões espelhadas. A resposta segue a regra de `src/resposta.py`: se a confiança na classe mais provável for de pelo menos 0,7, o sistema mostra a classe; senão, se o grupo de sintoma dessa classe somar pelo menos 0,7, mostra o grupo; senão, informa que não conseguiu identificar e lista as 3 classes mais prováveis.
+A previsão é a média dos 5 modelos do experimento (um por partição), aplicada à foto original e às versões espelhadas. A resposta segue a regra de `src/resposta.py`: se a confiança na classe mais provável for de pelo menos 0,7, o sistema mostra a classe; senão, se o grupo dessa classe na Tabela 1 do texto (bactéria, fungos e oomicetos, vírus, não parasitários ou pragas) somar pelo menos 0,7, mostra o grupo; senão, informa que não conseguiu identificar e lista as 3 classes mais prováveis.
 
 Os pesos treinados não estão no repositório. Para usá-los sem treinar de novo, entre em contato com o autor. Os arquivos `modelo_fold0.pt` a `modelo_fold4.pt` vão em `results/experimentos/<id do experimento>/`.
 
@@ -156,15 +156,11 @@ Os pesos treinados não estão no repositório. Para usá-los sem treinar de nov
 
 | Etapa | Script | O que faz |
 |---|---|---|
-| Base TLA | `teste_ambiente.py` | confere o ambiente e estima o tempo de treino na CPU |
-| | `tla_inventario.py` | conta as imagens por classe e procura duplicatas |
-| | `tla_analise_exploratoria.py` | figuras com a distribuição das classes e um exemplo de cada |
+| Base TLA | `tla_inventario.py` | conta as imagens por classe e procura duplicatas |
 | | `tla_dividir_particoes.py` | divide o TLA em 5 partições estratificadas |
-| | `tla_figura_aumento_dados.py` | figura com exemplos de aumento de dados |
 | | `treinar.py` | treino com validação cruzada |
 | | `comparar_arquiteturas.py` | tabela comparativa dos experimentos |
 | | `custo_inferencia.py` | tamanho e tempo por imagem de cada arquitetura |
-| | `tla_figura_curvas.py` | curvas de perda e F1 de uma partição do treino |
 | | `tla_metricas_por_classe.py` | métricas por classe e matriz de confusão do modelo final |
 | Conjunto externo | `externo_verificar.py` | procura fotos repetidas em cada conjunto e fotos que também estão no TLA |
 | | `externo_unificar.py` | reúne os dois conjuntos, tira as repetidas e divide em duas metades |
@@ -172,11 +168,10 @@ Os pesos treinados não estão no repositório. Para usá-los sem treinar de nov
 | | `externo_enquadramento.py` | teste com cada foto dividida em blocos |
 | | `externo_comparar_complementar.py` | modelo final e complementar na metade de teste |
 | | `externo_tabelas.py` | tabelas do Nível 2 |
-| | `externo_figura_exemplos.py` | figura com fotos do TLA e do conjunto externo lado a lado |
 | | `checar_modelos_salvos.py` | confere se os pesos salvos reproduzem a acurácia do treino |
 | Fotos de lavoura | `campo_prever_modelos.py` | previsões do modelo final e do complementar nas fotos de lavoura |
 | | `avaliar_aug_campo.py` | compara o complementar com uma versão treinada com aumento de dados que imita fotos de lavoura |
-| | `avaliar_resposta_grupo.py` | avalia a regra de resposta com grupos de sintoma |
+| | `avaliar_resposta_grupo.py` | avalia a regra de resposta com os grupos da Tabela 1 |
 | | `prever_pasta.py` | classifica as fotos de uma pasta |
 | Grad-CAM | `gradcam.py`, `campo_gradcam.py` | mapas que mostram as regiões da foto que mais pesaram na decisão |
 | Conferência | `checar_csvs.py` | confere nomes de classe e totais em todos os CSVs de resultado |

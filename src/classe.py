@@ -21,10 +21,23 @@ CLASSES_CURTO = {
     "15": "Nematoides-das-galhas",
     "16": "Saudável",
 }
-# Grupos por tipo de sintoma visível, para a resposta em dois níveis (classe ou grupo; ver
-# src/resposta.py). Definidos antes de olhar o resultado no campo, pelo aspecto do sintoma:
-# lesões localizadas na lâmina; mosaico/clareamento/necrose de nervuras (viroses);
-# danos de clima; rastros de praga. Classes com sintoma próprio ficam sozinhas.
+# Grupos da Tabela 1 do texto, usados na resposta em dois níveis (classe ou grupo; ver
+# src/resposta.py) e na análise de campo. Substituíram GRUPOS_SINTOMA em 11/11/2026, depois de
+# ver os resultados de campo, para o texto ter um único agrupamento.
+GRUPOS_TABELA1 = {
+    "Bactéria": [1],
+    "Fungos e oomicetos": [2, 3, 4, 5, 6],
+    "Vírus": [7, 8, 9, 10],
+    "Não parasitários": [11, 12, 13],
+    "Pragas": [14, 15],
+    "Saudável": [16],
+}
+GRUPO_DA_CLASSE = {c: g for g, cs in GRUPOS_TABELA1.items() for c in cs}
+
+# Histórico: o plano anterior, não usado mais. Grupos por tipo de sintoma visível, definidos
+# antes de olhar o campo, pelo aspecto do sintoma: lesões localizadas na lâmina;
+# mosaico/clareamento/necrose de nervuras (viroses); danos de clima; rastros de praga.
+# Classes com sintoma próprio ficavam sozinhas.
 GRUPOS_SINTOMA = {
     "Manchas nas folhas": [1, 2, 3, 4, 5],
     "Virose": [7, 8, 9, 10],
@@ -34,4 +47,3 @@ GRUPOS_SINTOMA = {
     "Anomalia genética": [13],
     "Saudável": [16],
 }
-GRUPO_DA_CLASSE = {c: g for g, cs in GRUPOS_SINTOMA.items() for c in cs}

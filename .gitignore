@@ -39,7 +39,6 @@ Thumbs.db
 desktop.ini
 .idea/
 .vscode/
-.claude/
 
 # Anotações de trabalho e artigos de referência (ficam só no computador)
 docs/
@@ -56,3 +55,10 @@ figures/gradcam_campo.png
 
 # Plano da organização
 PLANO_ORGANIZACAO.md
+
+# Scripts que só geram figuras ou conferem o ambiente (ficam só no computador)
+scripts/teste_ambiente.py
+scripts/tla_analise_exploratoria.py
+scripts/tla_figura_aumento_dados.py
+scripts/tla_figura_curvas.py
+scripts/externo_figura_exemplos.py

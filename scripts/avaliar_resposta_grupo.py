@@ -1,9 +1,11 @@
-"""Avalia a regra de resposta em dois níveis (classe ou grupo de sintoma) com o modelo complementar.
+"""Avalia a regra de resposta em dois níveis (classe ou grupo da Tabela 1) com o modelo complementar.
 
 Compara a regra só com classe (limiar 0,7) com a regra classe -> grupo -> incerto
-(src/resposta.py, mesmo limiar). Os grupos (src.classe.GRUPOS_SINTOMA) foram definidos pelo
-aspecto do sintoma antes de olhar o campo. Nível 1 e Nível 2 primeiro; o campo é avaliado com
-a mesma regra, sem ajuste. As probabilidades incluem as versões espelhadas da imagem.
+(src/resposta.py, mesmo limiar). Os grupos são os da Tabela 1 do texto
+(src.classe.GRUPOS_TABELA1), que em 11/11/2026 substituíram os grupos de sintoma
+(src.classe.GRUPOS_SINTOMA) depois de ver os resultados de campo. Nível 1 e Nível 2 primeiro;
+o campo é avaliado com a mesma regra, sem ajuste. As probabilidades incluem as versões
+espelhadas da imagem.
 
 Acerto: a classe verdadeira está entre as classes que a resposta cobre (a própria classe, ou
 todas as do grupo). No campo, a referência é o grupo de sintoma do autor

@@ -2,14 +2,14 @@
 
 A partir das probabilidades das 16 classes de uma imagem:
   1. classe: a classe mais provável tem confiança >= limiar -> mostra a classe;
-  2. grupo: senão, se o grupo de sintoma dessa classe (src.classe.GRUPOS_SINTOMA) soma
+  2. grupo: senão, se o grupo da Tabela 1 dessa classe (src.classe.GRUPOS_TABELA1) soma
      probabilidade >= limiar -> mostra o grupo e as classes mais prováveis dentro dele;
   3. incerto: senão -> "não consegui identificar com segurança" + as 3 classes mais prováveis.
 O mesmo limiar vale para os dois níveis e para "Saudável".
 """
 import numpy as np
 
-from src.classe import CLASSES_CURTO, GRUPO_DA_CLASSE, GRUPOS_SINTOMA
+from src.classe import CLASSES_CURTO, GRUPO_DA_CLASSE, GRUPOS_TABELA1
 
 AVISO = "Resultado de apoio, não substitui o diagnóstico de um técnico."
 INCERTO = ("Não consegui identificar com segurança. Tire uma foto de perto da lesão "
@@ -29,7 +29,7 @@ def responder(prob: np.ndarray, limiar: float = 0.7, usar_grupo: bool = True) ->
         return {"nivel": "classe", "resposta": nome(top), "classes_aceitas": {top},
                 "mensagem": f"{nome(top)}. {AVISO}"}
     grupo = GRUPO_DA_CLASSE[top]
-    membros = GRUPOS_SINTOMA[grupo]
+    membros = GRUPOS_TABELA1[grupo]
     if usar_grupo and len(membros) > 1 and prob[[c - 1 for c in membros]].sum() >= limiar:
         dentro = [int(c) for c in ordem if c in membros][:3]
         provaveis = ", ".join(nome(c) for c in dentro)
