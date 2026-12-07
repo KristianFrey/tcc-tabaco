@@ -7,7 +7,7 @@ Junta, para cada experimento de results/experimentos.csv:
 
 Saídas em results/tabelas/:
   tla_comparacao_arquiteturas.csv / .md        uma linha por experimento
-  tla_comparacao_arquiteturas_por_classe.csv / .md        uma linha por classe, uma coluna por experimento
+  tla_comparacao_arquiteturas_por_classe.csv        uma linha por classe, uma coluna por experimento
 
 Uso (as quatro configurações comparadas no texto):
     python scripts/comparar_arquiteturas.py --experimentos 20260922-0829_mobilenet_v2_congelado_baseline \\
@@ -32,11 +32,14 @@ def metricas_validacao(pasta: Path) -> dict:
         return {}
     log = pd.read_csv(caminho)
     melhores = []
+    ## Para cada partição, fica só com a última fase (congelada ou ajuste fino)
     for fold, g in log.groupby("fold"):
         ultima_fase = g["fase"].iloc[-1]
         g = g[g["fase"] == ultima_fase]
+        ## Pega a época de menor perda na validação, que é a que o treino manteve
         melhores.append(g.loc[g["perda_val"].idxmin()])
     m = pd.DataFrame(melhores)
+    ## Média dessas épocas nas 5 partições
     return {
         "epoca_escolhida_media": round(m["epoca"].mean(), 1),
         "f1_val_media": round(m["f1_val"].mean(), 4),
@@ -57,23 +60,28 @@ def main() -> None:
     ap.add_argument("--experimentos", nargs="*", help="ids a incluir (padrão: todos)")
     args = ap.parse_args()
 
+    ## Lê a planilha com uma linha por experimento, gravada pelo treinar.py
     planilha = RESULTS_DIR / "experimentos.csv"
     if not planilha.exists():
         sys.exit(f"Não encontrei {planilha}")
-    exp = pd.read_csv(planilha).drop_duplicates("id", keep="last")
+    exp = pd.read_csv(planilha)
+    ## Fica só com as arquiteturas pedidas
     if args.experimentos:
         exp = exp[exp["id"].isin(args.experimentos)]
 
-    # Coluna da tabela por classe: "arquitetura (modo)"; o id só entra quando dois
-    # experimentos escolhidos têm a mesma arquitetura e o mesmo modo.
+    ## Cria o rótulo com a arquitetura + finetuning/congelado
     rotulos = exp["arquitetura"] + " (" + exp["modo"] + ")"
+    ## Compara os rótulos e vê se tem algum duplicado para tratar
     if rotulos.duplicated().any():
         rotulos = exp["id"] + " — " + rotulos
 
     linhas, por_classe = [], {}
+    ## Percorre os experimentos
     for (_, e), rotulo in zip(exp.iterrows(), rotulos):
         pasta = RESULTS_DIR / "experimentos" / e["id"]
+        ## Busca as métricas de validação (média das 5 folds do finetuning), tiradas do log_epocas.csv
         val = metricas_validacao(pasta)
+        ## Métricas de teste (média ± desvio das 5 partições)
         linhas.append({
             "experimento": e["id"],
             "arquitetura": e["arquitetura"],
@@ -85,6 +93,7 @@ def main() -> None:
             "acurácia balanceada": f"{e['acuracia_balanceada_media']:.3f} ± {e['acuracia_balanceada_dp']:.3f}",
             "minutos": e["minutos"],
         })
+        ## F1 por classe do experimento (com as 696 previsões juntas), uma coluna por experimento
         pc = pasta / "por_classe.csv"
         if pc.exists():
             d = pd.read_csv(pc)
@@ -93,6 +102,7 @@ def main() -> None:
             por_classe.setdefault("suporte", d["suporte"])
             por_classe[rotulo] = d["f1"].round(3)
 
+    ## Grava a tabela geral (Tabela 5) em csv e md
     saida = RESULTS_DIR / "tabelas"
     saida.mkdir(exist_ok=True)
     comp = pd.DataFrame(linhas)
@@ -104,9 +114,9 @@ def main() -> None:
     if por_classe:
         pc = pd.DataFrame(por_classe)
         colunas = [c for c in pc.columns if c not in ("classe", "nome", "suporte")]
+        ## Marca qual experimento teve o maior F1 em cada classe e grava a tabela por classe
         pc["melhor"] = pc[colunas].idxmax(axis=1)
         pc.to_csv(saida / "tla_comparacao_arquiteturas_por_classe.csv", index=False)
-        (saida / "tla_comparacao_arquiteturas_por_classe.md").write_text(tabela_markdown(pc), encoding="utf-8")
         print("\n=== F1 por classe ===")
         print(pc.to_string(index=False))
 

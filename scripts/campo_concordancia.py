@@ -1,4 +1,4 @@
-"""E5: concordância entre os 3 instrutores e os modelos nas 30 fotos do formulário.
+"""Nível 3: concordância entre os 3 instrutores e os modelos nas 30 fotos do formulário.
 
 Não treina nem muda nada: usa as previsões congeladas em 04/11, antes das respostas
 (results/campo/previsoes_instrutores.csv, conferidas pelo SHA-256). A pergunta P1 do
@@ -25,11 +25,11 @@ modelo final são recalculadas com os mesmos modelos e o mesmo preparo das fotos
 com o arquivo congelado. A resposta com a doença é comparada ao gabarito da doença exata;
 a resposta com o grupo, ao gabarito do grupo.
 
-Saída: results/tabelas/e5_concordancia.md. A lista das respostas da regra (foto, resposta,
+Saída: results/tabelas/campo_concordancia.md. A lista das respostas da regra (foto, resposta,
 nível, gabarito e se acertou) só aparece na tela.
 
 Uso:
-    python scripts/e5_concordancia.py
+    python scripts/campo_concordancia.py
 """
 import hashlib
 import sys
@@ -38,14 +38,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score
-from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from campo_prever_modelos import MODELOS, FotosCampo, listar  # noqa: E402
+from campo_prever_modelos import MODELOS, listar, preparar_fotos  # noqa: E402
 from src.classe import CLASSES_CURTO, GRUPO_DA_CLASSE, GRUPOS_TABELA1  # noqa: E402
 from src.config import DATA_DIR, RESULTS_DIR  # noqa: E402
-from src.metricas import N_CLASSES  # noqa: E402
 from src.previsao import carregar_modelos, media_softmax  # noqa: E402
 from src.resposta import responder  # noqa: E402
 
@@ -53,7 +51,7 @@ RESPOSTAS = DATA_DIR / "respostas_formulario.csv"
 FOTOS = DATA_DIR / "fotos_formulario"
 PREVISOES = RESULTS_DIR / "campo" / "previsoes_instrutores.csv"
 SHA256_PREVISOES = "c706b16147b45429fe6920596181c06fce902d86b01526e1e87b45f4cf34052f"
-SAIDA = RESULTS_DIR / "tabelas" / "e5_concordancia.md"
+SAIDA = RESULTS_DIR / "tabelas" / "campo_concordancia.md"
 LIMIAR = 0.7
 
 # Respostas em "Outro", em minúsculas e sem espaços nas pontas, como o instrutor escreveu
@@ -135,9 +133,8 @@ def probabilidades_final(congelado: pd.DataFrame) -> np.ndarray:
     caminhos = listar(FOTOS)
     assert [c.stem for c in caminhos] == list(congelado.index), "fotos diferentes das do arquivo congelado"
     modelos = carregar_modelos(MODELOS["final"])
-    prob = np.zeros((len(caminhos), N_CLASSES), dtype=np.float32)
-    for x, idx, *_ in DataLoader(FotosCampo(caminhos), batch_size=16):
-        prob[idx.numpy()] = media_softmax(modelos, x).numpy()
+    x = preparar_fotos(caminhos)[0]
+    prob = media_softmax(modelos, x).numpy()
     ordem = np.argsort(-prob, axis=1, kind="stable")[:, :3]
     for k in range(3):
         nomes = [CLASSES_CURTO[str(c + 1)] for c in ordem[:, k]]
@@ -149,25 +146,33 @@ def probabilidades_final(congelado: pd.DataFrame) -> np.ndarray:
 
 
 def main() -> None:
+    ## Carrega as respostas do formulário
     respostas = ler_respostas()
+    ## Carrega a previsão do modelo
     prev = ler_previsoes()
+    ## Verifica se são os mesmos IDs
     assert list(respostas.index) == list(prev.index), "as fotos das respostas e das previsões não batem"
     fotos = list(respostas.index)
 
-    # Gabarito por nível: (rótulo da maioria ou None, votos)
+    # Prepara as respostas para o gabarito por nível: doente x saudável, domínio de classe e classe.
     rot = {f: [rotulos(respostas.loc[f, c]) for c in respostas.columns] for f in fotos}
+    # Prepara as respostas para o gabarito por nível: doente x saudável, domínio de classe e classe. No entanto retorna também a quantidade de respostas com aquela alternativa para ver se está apta a concordância
     gab = {f: [maioria([r[n] for r in rot[f]]) for n in range(3)] for f in fotos}
+    # Prepara as respostas para o gabarito por nível: doente x saudável, domínio de classe e classe.
     modelo = {m: {f: rotulos_do_modelo(prev.loc[f, f"{m}_classe_prevista"]) for f in fotos}
               for m in MODELOS}
 
+    ## Conta quantas tem maioria
     def contar(nivel: int, votos: int) -> str:  # votos = 1: sem maioria
         return f"{sum(gab[f][nivel][1] == votos for f in fotos)} de {len(fotos)}"
 
+    ## Separa apenas as fotos que tem gabairto igual ao do TLA
     def gabarito_e_modelo(m: str, nivel: int) -> tuple[list, list]:
         """Gabarito e resposta do modelo nas fotos com gabarito dentro do TLA."""
         validas = [f for f in fotos if gab[f][nivel][0] and dentro_do_tla(gab[f][nivel][0], nivel)]
         return [gab[f][nivel][0] for f in validas], [modelo[m][f][nivel] for f in validas]
 
+    ## Conta quantos o modelo acertou
     def acertos(m: str, nivel: int) -> str:
         real, previsto = gabarito_e_modelo(m, nivel)
         return f"{sum(r == p for r, p in zip(real, previsto))} de {len(real)}"

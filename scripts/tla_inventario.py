@@ -4,7 +4,6 @@ Gera em results/:
   tla_imagens.csv             dimensões, formato e hash MD5 de cada imagem
   tla_inventario_classes.csv  número de imagens por classe
   tla_duplicatas.csv          imagens com o mesmo conteúdo (mesmo hash)
-  tla_invalidas.csv           arquivos que não abriram como imagem (só se houver)
 
 Uso:
     python scripts/tla_inventario.py
@@ -21,9 +20,6 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.config import IMG_EXTS, RESULTS_DIR, TLA_RAW_DIR  # noqa: E402
-
-TOTAL_ARTIGO = 1430       # Lin et al. (2024), Frontiers in Plant Science
-TOTAL_HUGGINGFACE = 1570  # TPDD_Honglin_CLS
 
 
 def md5(path: Path) -> str:
@@ -43,22 +39,22 @@ def main() -> None:
     if not raiz.exists():
         sys.exit(f"Pasta não encontrada: {raiz}\nColoque o TLA raw em data/tla_raw/ ou use --dir.")
 
+## Lista as subpastas
     classes = sorted(p for p in raiz.iterdir() if p.is_dir())
     if not classes:
         sys.exit(f"Nenhuma subpasta de classe em {raiz}. Confira a estrutura do dataset.")
 
+
+##Lista os arquivos das subpastas
     arquivos = [(c.name, f) for c in classes for f in c.rglob("*")
                 if f.is_file() and f.suffix.lower() in IMG_EXTS]
 
-    linhas, invalidas = [], []
+    linhas = []
+    ## Percorre as subpastas anotando a classe, tamanho da imagem, formato e o o md5 da imagem
     for classe, f in tqdm(arquivos, desc="Lendo imagens"):
-        try:
-            with Image.open(f) as im:
-                largura, altura = im.size
-                modo, formato = im.mode, im.format
-        except Exception as e:  # arquivo corrompido ou que não é imagem
-            invalidas.append({"classe": classe, "arquivo": str(f.relative_to(raiz)), "erro": str(e)})
-            continue
+        with Image.open(f) as im:
+            largura, altura = im.size
+            modo, formato = im.mode, im.format
         linhas.append({
             "classe": classe,
             "arquivo": str(f.relative_to(raiz)),
@@ -70,29 +66,27 @@ def main() -> None:
         })
 
     if not linhas:
-        sys.exit("Nenhuma imagem válida encontrada.")
+        sys.exit("Nenhuma imagem encontrada.")
 
     df = pd.DataFrame(linhas)
     RESULTS_DIR.mkdir(exist_ok=True)
     df.to_csv(RESULTS_DIR / "tla_imagens.csv", index=False)
 
+    ## Conta as classes que estão na lista e o percentual que representa
     cont = (df.groupby("classe").size().rename("n_imagens").reset_index()
               .sort_values("n_imagens", ascending=False))
     cont["percentual"] = (100 * cont["n_imagens"] / cont["n_imagens"].sum()).round(1)
     cont.to_csv(RESULTS_DIR / "tla_inventario_classes.csv", index=False)
 
+    ## Salva as imagens duplicadas separadamente
     dup = df[df.duplicated("md5", keep=False)].sort_values("md5")
     dup.to_csv(RESULTS_DIR / "tla_duplicatas.csv", index=False)
     n_mistas = int((dup.groupby("md5")["classe"].nunique() > 1).sum())
 
-    if invalidas:
-        pd.DataFrame(invalidas).to_csv(RESULTS_DIR / "tla_invalidas.csv", index=False)
-
     print("\n=== Inventário da base TLA ===")
     print(f"Pasta: {raiz}")
     print(f"Classes encontradas: {len(classes)} (esperado: 16)")
-    print(f"Imagens válidas: {len(df)}  |  artigo: {TOTAL_ARTIGO}  |  Hugging Face: {TOTAL_HUGGINGFACE}")
-    print(f"Arquivos inválidos: {len(invalidas)}")
+    print(f"Imagens: {len(df)}")
     print(f"Grupos de duplicatas: {dup['md5'].nunique()} ({len(dup)} arquivos)"
           f" — com classes diferentes: {n_mistas}")
     print(f"Maior/menor classe: {cont['n_imagens'].max()} / {cont['n_imagens'].min()} imagens"

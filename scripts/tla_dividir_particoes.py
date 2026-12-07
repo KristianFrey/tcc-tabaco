@@ -21,7 +21,7 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.config import IMG_EXTS, RESULTS_DIR, SEED, TLA_RAW_DIR  # noqa: E402
 
-
+## Percorre as subpastas e anota o arquivo e a pasta
 def listar(raiz: Path) -> pd.DataFrame:
     linhas = []
     for pasta in sorted((p for p in raiz.iterdir() if p.is_dir()), key=lambda p: int(p.name)):
@@ -42,15 +42,20 @@ def separar_validacao(df: pd.DataFrame, frac_val: float, seed: int) -> pd.Series
 
 
 def modo_kfold(df: pd.DataFrame, k: int, frac_val: float) -> list[pd.DataFrame]:
+    ## Pega o menor valor de classe e verififca se ela é maior que k
     menor = df["classe"].value_counts().min()
     if menor < k:
         sys.exit(f"A menor classe tem {menor} imagens; use k <= {menor}.")
+    
+    ## Embaralha as classes por pasta para definir as de treino 15%
     skf = StratifiedKFold(n_splits=k, shuffle=True, random_state=SEED)
     folds = []
     for n, (idx_resto, idx_teste) in enumerate(skf.split(df, df["classe"])):
         fold = df.copy()
         fold["conjunto"] = "teste"
+        ## O que restou daquela classe que não foi para k, será o resto
         resto = fold.iloc[idx_resto]
+        ## O resto é sorteado entre treino e validação. 15% validação 70% teste
         fold.loc[resto.index, "conjunto"] = separar_validacao(resto, frac_val, SEED + n)
         folds.append(fold)
     return folds
@@ -78,6 +83,7 @@ def main() -> None:
         r = r.reindex(columns=["treino", "validacao", "teste"], fill_value=0)
         r.insert(0, "fold", n)
         resumos.append(r.reset_index())
+    ## Grava em csv o sorteio
     resumo = pd.concat(resumos, ignore_index=True)
     resumo["classe"] = resumo["classe"].astype(int)
     resumo = resumo.sort_values(["fold", "classe"])
@@ -87,8 +93,6 @@ def main() -> None:
     teste_total = pd.concat([f[f["conjunto"] == "teste"] for f in folds])
     assert teste_total["arquivo"].is_unique and len(teste_total) == len(df), \
         "Erro: alguma imagem não aparece exatamente uma vez no teste"
-    for fold in folds:
-        assert fold["arquivo"].is_unique
 
     print("\n=== Divisão em partições ===")
     print(f"Imagens: {len(df)}  |  classes: {df['classe'].nunique()}  |  partições: {len(folds)}  |  seed: {SEED}")

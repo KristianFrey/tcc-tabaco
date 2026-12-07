@@ -51,11 +51,12 @@ from src.dataset import TLADataset  # noqa: E402
 from src.externo import FonteUnificadaDataset  # noqa: E402
 from src.metricas import N_CLASSES, calcular, matriz, por_classe  # noqa: E402
 from src.modelos import (ARQUITETURAS, congelar_backbone, criar_modelo,  # noqa: E402
-                         descongelar_tudo, modo_treino, n_parametros)
+                         descongelar_tudo, modo_treino)
 from src.transforms import transformacoes  # noqa: E402
 
 
 def rodar_epoca(modelo, dl, perda_fn, otim=None):
+    ## Se o otimizador não é passado como param então não é treino
     treino = otim is not None
     if treino:
         modo_treino(modelo)
@@ -64,28 +65,40 @@ def rodar_epoca(modelo, dl, perda_fn, otim=None):
     soma, n, ys, ps = 0.0, 0, [], []
     with torch.set_grad_enabled(treino):
         for x, y in dl:
-            if treino:
-                otim.zero_grad()
+            ## Dá o palpite
             saida = modelo(x)
+            ## Calcula a perda
             perda = perda_fn(saida, y)
             if treino:
+                ## Realiza ajustes do gradiente
+                otim.zero_grad()
                 perda.backward()
                 otim.step()
             soma += perda.item() * len(y)
+            ## Respostas erradas
             n += len(y)
+            ## Respostas certas
             ys += y.tolist()
+            ## Retorna o palpite (nota maior de cada)
             ps += saida.argmax(1).tolist()
     return soma / n, ys, ps
 
 
 def treinar_fase(modelo, dl_tr, dl_val, perda_fn, lr, epocas, paciencia, fase, fold, log):
     params = [p for p in modelo.parameters() if p.requires_grad]
+    ## Cria otimizador Adam só com os parâmetros treináveis
     otim = torch.optim.Adam(params, lr=lr)
+    ## Cria as variáveis de menor perda, o estado a ser usado e quantas rodadas sem melhora
     melhor_perda, melhor_estado, sem_melhora = math.inf, copy.deepcopy(modelo.state_dict()), 0
+    ## Percorre as épocas até parar no break da paciencia ou 30 épocas do parâmetro.
     for ep in range(1, epocas + 1):
+        ## Aciona o contador
         t0 = time.perf_counter()
+        ## Faz a rodada de treino
         perda_tr, ytr, ptr = rodar_epoca(modelo, dl_tr, perda_fn, otim)
+        ## Faz a validação
         perda_val, yv, pv = rodar_epoca(modelo, dl_val, perda_fn)
+        ## Calcula as métricas do lote: acurácia, precisão, recall
         m_tr, m_val = calcular(ytr, ptr), calcular(yv, pv)
         dur = time.perf_counter() - t0
         log.append({"fold": fold, "fase": fase, "epoca": ep, "perda_treino": perda_tr,
@@ -124,9 +137,6 @@ def main() -> None:
                     help="aumento de dados estilo campo no treino (ver src/transforms.py)")
     ap.add_argument("--suavizacao", type=float, default=0.0,
                     help="suavização de rótulos (label smoothing) na função de perda; 0 = desligada")
-    ap.add_argument("--continuar", metavar="ID",
-                    help="retoma um experimento interrompido: reaproveita as partições já salvas em "
-                         "results/experimentos/<ID> e roda só as que faltam (use os mesmos argumentos)")
     args = ap.parse_args()
 
     pasta_splits = RESULTS_DIR / "splits" / "kfold"
@@ -135,46 +145,37 @@ def main() -> None:
         sys.exit(f"Nenhuma partição em {pasta_splits}. Rode antes: python scripts/tla_dividir_particoes.py")
     folds = args.folds if args.folds else list(range(len(arquivos)))
 
+    ##  Cria o nome do experimento e pasta
     modo = "congelado" if args.epocas_ft == 0 else "finetune"
-    exp_id = args.continuar or (f"{datetime.now():%Y%m%d-%H%M}_{args.arquitetura}_{modo}"
-                                + (f"_{args.tag}" if args.tag else ""))
+    exp_id = (f"{datetime.now():%Y%m%d-%H%M}_{args.arquitetura}_{modo}"
+              + (f"_{args.tag}" if args.tag else ""))
     saida = RESULTS_DIR / "experimentos" / exp_id
-    if args.continuar and not (saida / "metricas_folds.csv").exists():
-        sys.exit(f"Nada para continuar em {saida}")
     saida.mkdir(parents=True, exist_ok=True)
 
-    tf_treino = transformacoes(treino=True, campo=args.aug_campo)
     extra_nome, ds_extra = None, None
     if args.com_externo:
         extra_nome = "externo_unificado"
         csv_unificado = RESULTS_DIR / "splits" / "externo_unificado.csv"
-        ds_extra = FonteUnificadaDataset(csv_unificado, "treino", tf_treino)
+        ds_extra = FonteUnificadaDataset(csv_unificado, "treino",
+                                         transformacoes(treino=True, campo=args.aug_campo))
         print(f"+{len(ds_extra)} imagens externas no treino de cada partição")
 
     cfg = {**vars(args), "seed": SEED, "id": exp_id, "torch": torch.__version__}
     cfg["extra_treino"] = extra_nome  # a avaliação externa usa isto para avisar quando o teste não é independente
     log, metricas_folds, previsoes = [], [], []
-    segundos_anteriores = 0.0
-    if args.continuar:
-        # Cada partição tem semente própria (SEED + fold), então retomar dá o mesmo resultado
-        # de uma rodada contínua. O config.json original é mantido.
-        log = pd.read_csv(saida / "log_epocas.csv").to_dict("records")
-        metricas_folds = pd.read_csv(saida / "metricas_folds.csv").to_dict("records")
-        previsoes = pd.read_csv(saida / "previsoes.csv").to_dict("records")
-        prontos = {int(m["fold"]) for m in metricas_folds}
-        segundos_anteriores = sum(l["segundos"] for l in log)
-        folds = [f for f in folds if f not in prontos]
-        print(f"Continuando {exp_id}: partições já prontas {sorted(prontos)}")
-    else:
-        (saida / "config.json").write_text(json.dumps(cfg, indent=2))
+    ## Grava as configurações do treino
+    (saida / "config.json").write_text(json.dumps(cfg, indent=2))
     print(f"Experimento: {exp_id}\nPartições: {folds}")
 
-    t_inicio = time.perf_counter() - segundos_anteriores
+    t_inicio = time.perf_counter()
     for fold in folds:
         torch.manual_seed(SEED + fold)
         csv = pasta_splits / f"fold_{fold}.csv"
-        ds_tr = TLADataset(csv, "treino", tf_treino)
+        ### Pega o csv gerado na estratificação e separa os conjuntos de treino, validação e teste
+        ds_tr = TLADataset(csv, "treino", transformacoes(treino=True, campo=args.aug_campo))
+        ## Validação não sofre transformação  para aumento de dados, apenas preparação
         ds_val = TLADataset(csv, "validacao", transformacoes(treino=False))
+        ## Teste não sofre transformação para aumento de dados, apenas preparação
         ds_te = TLADataset(csv, "teste", transformacoes(treino=False))
         rotulos_tr = ds_tr.rotulos()
         ds_tr_final = ds_tr
@@ -182,6 +183,7 @@ def main() -> None:
             rotulos_tr = rotulos_tr + ds_extra.rotulos()
             ds_tr_final = ConcatDataset([ds_tr, ds_extra])
         gerador = torch.Generator().manual_seed(SEED + fold)
+        ## Separa em lote
         dl_tr = DataLoader(ds_tr_final, batch_size=args.lote, shuffle=True, generator=gerador)
         dl_val = DataLoader(ds_val, batch_size=args.lote)
         dl_te = DataLoader(ds_te, batch_size=args.lote)
@@ -190,24 +192,32 @@ def main() -> None:
         if args.sem_pesos:
             pesos = None
         else:
+            ## Calcula o peso da classe e faz o balanceamento
             w = compute_class_weight("balanced", classes=np.arange(N_CLASSES), y=rotulos_tr)
-            pesos = torch.tensor(w, dtype=torch.float32)
+            ## Transforma esse peso em tensor
+            pesos = torch.tensor(w, dtype=torch.float32)    
+        ## Pré-calcula quanto um erro pode custar
         perda_fn = torch.nn.CrossEntropyLoss(weight=pesos, label_smoothing=args.suavizacao)
 
         modelo, cabeca = criar_modelo(args.arquitetura, N_CLASSES)
+        ## Congela a rede menos a cabeça
         congelar_backbone(modelo, cabeca)
-        tot, trein = n_parametros(modelo)
-        print(f"\n=== Partição {fold} | treino {len(ds_tr_final)} | val {len(ds_val)} | teste {len(ds_te)} | "
-              f"parâmetros treináveis {trein:,} de {tot:,} ===")
+        print(f"\n=== Partição {fold} | treino {len(ds_tr_final)} | val {len(ds_val)} | teste {len(ds_te)} ===")
+        
+        ## Fase 1: treino com base congelada
         treinar_fase(modelo, dl_tr, dl_val, perda_fn, args.lr_cong, args.epocas_cong,
                      args.paciencia, "congelada", fold, log)
         if args.epocas_ft > 0:
+            ## Descongela toda a rede
             descongelar_tudo(modelo)
+            ## Treina o modelo agora com a rede descongelada e com a taxa de aprendizado menor
             treinar_fase(modelo, dl_tr, dl_val, perda_fn, args.lr_ft, args.epocas_ft,
                          args.paciencia, "finetune", fold, log)
 
+        ## Depois dos fins dos treinos, ele roda uma epóca para o conjunto de teste, para tirar as métricas
         _, yte, pte = rodar_epoca(modelo, dl_te, perda_fn)
         m = calcular(yte, pte)
+        ## Guarda a nota da partição
         metricas_folds.append({"fold": fold, **m})
         print(f"  TESTE partição {fold}: acurácia {m['acuracia']:.3f} | F1 macro {m['f1_macro']:.3f} | "
               f"acurácia balanceada {m['acuracia_balanceada']:.3f}")
@@ -216,14 +226,16 @@ def main() -> None:
         if args.salvar_modelo:
             torch.save(modelo.state_dict(), saida / f"modelo_fold{fold}.pt")
 
-        # salva a cada partição, para não perder nada se o treino for interrompido
+        # Salva a cada partição
         pd.DataFrame(log).to_csv(saida / "log_epocas.csv", index=False)
         pd.DataFrame(metricas_folds).to_csv(saida / "metricas_folds.csv", index=False)
         pd.DataFrame(previsoes).to_csv(saida / "previsoes.csv", index=False)
 
     duracao = time.perf_counter() - t_inicio
+    ## Salva as metrica das partições numa tabela
     mf = pd.DataFrame(metricas_folds)
     prev = pd.DataFrame(previsoes)
+    ## Transforma em matriz pela media das partições
     y_all, p_all = prev["classe_real"] - 1, prev["classe_prevista"] - 1
     por_classe(y_all, p_all, CLASSES_CURTO).to_csv(saida / "por_classe.csv", index=False)
     nomes = [CLASSES_CURTO[str(i + 1)] for i in range(N_CLASSES)]
@@ -231,6 +243,8 @@ def main() -> None:
 
     chaves = ["acuracia", "acuracia_balanceada", "precisao_macro", "recall_macro", "f1_macro"]
     resumo = {"id": exp_id, "folds": sorted(int(f) for f in mf["fold"]), "minutos": round(duracao / 60, 1)}
+    
+    ## Calcula a média e o desvio padrão
     for k in chaves:
         resumo[f"{k}_media"] = round(mf[k].mean(), 4)
         resumo[f"{k}_dp"] = round(mf[k].std(ddof=1), 4) if len(mf) > 1 else 0.0
@@ -244,8 +258,6 @@ def main() -> None:
              "minutos": resumo["minutos"], "tag": args.tag, "extra_treino": extra_nome or "",
              "aug_campo": args.aug_campo, "suavizacao": args.suavizacao}
     planilha = RESULTS_DIR / "experimentos.csv"
-    # Reescreve a planilha inteira (em vez de só anexar) para acomodar a coluna nova
-    # extra_treino sem desalinhar as linhas de experimentos anteriores.
     antigas = pd.read_csv(planilha) if planilha.exists() else pd.DataFrame()
     pd.concat([antigas, pd.DataFrame([linha])], ignore_index=True).to_csv(planilha, index=False)
 

@@ -23,11 +23,11 @@ Validação cruzada estratificada com 5 partições: cada imagem fica no teste d
 
 Custo para classificar uma imagem na CPU (`results/tabelas/custo_inferencia.md`):
 
-| Arquitetura | Parâmetros (milhões) | Tamanho do modelo (MB) | Tempo por imagem (ms) |
-|---|---:|---:|---:|
-| MobileNetV2 | 2,24 | 9,2 | 44,7 |
-| EfficientNet-B0 | 4,03 | 16,4 | 46,2 |
-| ResNet50 | 23,54 | 94,5 | 111,7 |
+| Arquitetura | Tamanho do modelo (MB) | Tempo por imagem (ms) |
+|---|---:|---:|
+| MobileNetV2 | 9,2 | 44,7 |
+| EfficientNet-B0 | 16,4 | 46,2 |
+| ResNet50 | 94,5 | 111,7 |
 
 Escolhi a MobileNetV2 com ajuste fino como modelo final (`20260922-2107_mobilenet_v2_finetune_final`): o F1 macro ficou próximo do das outras duas arquiteturas, com o menor modelo e o menor tempo por imagem.
 

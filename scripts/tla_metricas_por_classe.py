@@ -56,6 +56,7 @@ def carregar_previsoes(pasta_exp: Path) -> pd.DataFrame:
     prev = pd.read_csv(pasta_exp / "previsoes.csv")
     # Confere que as previsões são exatamente o teste de cada partição, sem repetição
     assert prev["arquivo"].is_unique, "imagem repetida nas previsões"
+    ## Para cada partição, confere que os arquivos e as classes batem com o teste do fold_n.csv
     for fold, grupo in prev.groupby("fold"):
         split = pd.read_csv(RESULTS_DIR / "splits" / "kfold" / f"fold_{fold}.csv")
         teste = split[split["conjunto"] == "teste"].set_index("arquivo")["classe"]
@@ -70,7 +71,9 @@ def virgula(x: float, casas: int = 2) -> str:
 
 
 def tabela_por_classe(prev: pd.DataFrame) -> pd.DataFrame:
+    ## Volta para 0 a 15 e calcula precisão, recall e F1 de cada classe com as 696 previsões juntas
     y, p = prev["classe_real"] - 1, prev["classe_prevista"] - 1
+    ## Põe as classes na ordem dos grupos da Tabela 1 e acrescenta a coluna do grupo
     pc = por_classe(y, p, CLASSES_CURTO).set_index("classe").loc[ORDEM].reset_index()
     pc.insert(0, "grupo", pc["classe"].map(GRUPO_DE))
     pc = pc.rename(columns={"suporte": "n_imagens", "recall": "sensibilidade"})
@@ -89,6 +92,7 @@ def tabela_markdown(pc: pd.DataFrame) -> str:
 def f1_medio_por_particao(prev: pd.DataFrame) -> pd.Series:
     """F1 de cada classe calculado em cada partição e depois promediado (para comparação)."""
     f1s = []
+    ## F1 de cada classe dentro de cada partição; no fim, a média das 5
     for _, g in prev.groupby("fold"):
         pc = por_classe(g["classe_real"] - 1, g["classe_prevista"] - 1, CLASSES_CURTO)
         f1s.append(pc.set_index("classe")["f1"])
@@ -108,6 +112,7 @@ def figura_matriz(mc: np.ndarray, nomes: list[str], saida: Path) -> None:
                          "xtick.major.width": 0.5, "ytick.major.width": 0.5,
                          "xtick.major.size": 2, "ytick.major.size": 2})
     n = len(nomes)
+    ## A cor de cada célula é a fração da linha: imagens da célula ÷ imagens da classe real
     fracao = mc / mc.sum(axis=1, keepdims=True)
     cmap = LinearSegmentedColormap.from_list("verde_tcc", ["#FFFFFF", VERDE])
 
@@ -120,6 +125,7 @@ def figura_matriz(mc: np.ndarray, nomes: list[str], saida: Path) -> None:
     cax = fig.add_axes([(esq + lado + 0.3) / larg, base / alt, barra / larg, lado / alt])
 
     im = ax.imshow(fracao, cmap=cmap, vmin=0, vmax=1, aspect="equal")
+    ## Escreve a quantidade de imagens nas células que não são zero
     for i in range(n):
         for j in range(n):
             if mc[i, j]:
@@ -157,11 +163,13 @@ def main() -> None:
     args = ap.parse_args()
     pasta_exp = RESULTS_DIR / "experimentos" / args.exp
 
+    ## Lê as previsões de teste salvas pelo treino (nada é treinado aqui)
     prev = carregar_previsoes(pasta_exp)
     print(f"Previsões: {len(prev)} imagens, {prev['fold'].nunique()} partições ({args.exp})")
 
     # Métricas por classe, juntando as 5 partições
     pc = tabela_por_classe(prev)
+    ## Grava a tabela por classe (Tabela 7) em csv e md
     tabelas = RESULTS_DIR / "tabelas"
     pc.round(4).to_csv(tabelas / "tla_metricas_por_classe.csv", index=False)
     (tabelas / "tla_metricas_por_classe.md").write_text(tabela_markdown(pc), encoding="utf-8")
@@ -170,6 +178,7 @@ def main() -> None:
     # Métricas globais: juntando as 696 previsões × média entre partições
     y, p = prev["classe_real"] - 1, prev["classe_prevista"] - 1
     juntas = calcular(y, p)
+    ## Métricas de cada partição, para mostrar a média e o desvio ao lado
     mf = pd.read_csv(pasta_exp / "metricas_folds.csv")
     print("Métrica                 | 696 juntas | média das partições (dp)")
     for k, rot in [("acuracia", "Acurácia"), ("f1_macro", "F1 macro"),
@@ -191,8 +200,10 @@ def main() -> None:
     # Matriz de confusão (linhas = real, colunas = prevista), na ordem dos grupos
     idx = [c - 1 for c in ORDEM]
     mc = matriz(y, p)[np.ix_(idx, idx)]
+    ## Confere que a matriz é igual à que o treino salvou
     salva = pd.read_csv(pasta_exp / "matriz_confusao.csv", index_col=0).to_numpy()[np.ix_(idx, idx)]
     assert (mc == salva).all(), "matriz difere da matriz_confusao.csv do treino"
+    ## Desenha a Figura 16
     nomes = [CLASSES_CURTO[str(c)] for c in ORDEM]
     FIGURES_DIR.mkdir(exist_ok=True)
     saida = FIGURES_DIR / "tla_matriz_confusao.png"
@@ -204,6 +215,7 @@ def main() -> None:
              if i != j and mc[i, j] >= 3]
     for q, real, prevista in sorted(pares, key=lambda t: -t[0]):
         print(f"  {real} -> {prevista}: {q}")
+    ## Coluna "Saudável": doentes ditas saudáveis; linha "Saudável": saudáveis ditas doentes
     s = ORDEM.index(SAUDAVEL)
     doentes_saud = {nomes[i]: int(mc[i, s]) for i in range(len(ORDEM)) if i != s and mc[i, s]}
     print(f"\nDoentes classificadas como saudáveis: {sum(doentes_saud.values())} {doentes_saud}")

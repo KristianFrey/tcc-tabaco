@@ -34,6 +34,7 @@ def transformacoes(treino: bool, normalizar: bool = True, campo: bool = False) -
             transforms.RandomApply([transforms.GaussianBlur(5, sigma=(0.1, 1.5))], p=0.3),
             transforms.RandomApply([v2.JPEG(quality=(30, 90))], p=0.5),
         ]
+    ## Aumento de dados
     elif treino:
         etapas += [
             transforms.RandomHorizontalFlip(),

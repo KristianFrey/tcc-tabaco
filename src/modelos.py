@@ -15,11 +15,13 @@ def criar_modelo(nome: str, n_classes: int = 16):
     Retorna (modelo, cabeca), onde cabeca é o módulo classificador final.
     """
     construtor, pesos = ARQUITETURAS[nome]
+    ## Carrega a arquitetura com os pesos.
     modelo = construtor(weights=pesos)
+    ## Se for resnet troca a cabeça de saída
     if nome.startswith("resnet"):
         modelo.fc = nn.Linear(modelo.fc.in_features, n_classes)
         cabeca = modelo.fc
-    else:  # MobileNet e EfficientNet: classifier = Sequential(Dropout, Linear)
+    else: 
         modelo.classifier[-1] = nn.Linear(modelo.classifier[-1].in_features, n_classes)
         cabeca = modelo.classifier
     return modelo, cabeca
@@ -47,10 +49,3 @@ def modo_treino(modelo: nn.Module) -> None:
         if isinstance(m, nn.modules.batchnorm._BatchNorm):
             if not any(p.requires_grad for p in m.parameters()):
                 m.eval()
-
-
-def n_parametros(modelo: nn.Module) -> tuple[int, int]:
-    """Total de parâmetros do modelo e quantos deles são treináveis."""
-    total = sum(p.numel() for p in modelo.parameters())
-    treinaveis = sum(p.numel() for p in modelo.parameters() if p.requires_grad)
-    return total, treinaveis
