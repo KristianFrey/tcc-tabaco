@@ -62,3 +62,6 @@ scripts/tla_analise_exploratoria.py
 scripts/tla_figura_aumento_dados.py
 scripts/tla_figura_curvas.py
 scripts/externo_figura_exemplos.py
+
+# Publicação do aplicativo no servidor da defesa (fica só no computador)
+servidor/
